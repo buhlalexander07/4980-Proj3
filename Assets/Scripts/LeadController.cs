@@ -13,19 +13,11 @@ public class LeadController : MonoBehaviour
 
     void Update()
     {
-        // Only allow leading interactions when the lead is equipped.
-        if (equipmentController != null && equipmentController.EquippedItem != EquipmentType.Lead)
+        // Release the animal if the Lead is no longer equipped.
+        if (current != null && (equipmentController == null || equipmentController.EquippedItem != EquipmentType.Lead))
         {
-            aimingAtAnimal = false;
-
-            // Release the animal if the player switches away from the lead.
-            if (current != null)
-            {
-                current.StopLeading();
-                current = null;
-            }
-
-            return;
+            current.StopLeading();
+            current = null;
         }
 
         var mouse = Mouse.current;
@@ -44,7 +36,7 @@ public class LeadController : MonoBehaviour
             {
                 // Show an interactable crosshair only for eligible objects.
                 Leadable animal = hoverHit.collider.GetComponentInParent<Leadable>();
-                aimingAtAnimal = animal != null;
+                aimingAtAnimal = CanInteractWith(animal);
             }
         }
 
@@ -68,6 +60,12 @@ public class LeadController : MonoBehaviour
         }
     }
 
+    private bool CanInteractWith(Leadable animal)
+    {
+        // All animal interactions require the Lead, including disguised monsters.
+        return animal != null && equipmentController != null && equipmentController.EquippedItem == EquipmentType.Lead;
+    }
+
     /// <summary>
     /// Attempts to interact with an eligible animal in front of the player.
     /// Normal animals begin following, while monsters handle their own interaction.
@@ -87,7 +85,7 @@ public class LeadController : MonoBehaviour
             Leadable animal = hit.collider.GetComponentInParent<Leadable>();
 
             // Ignore objects that cannot be interacted with
-            if (animal == null)
+            if (!CanInteractWith(animal))
             {
                 return;
             }

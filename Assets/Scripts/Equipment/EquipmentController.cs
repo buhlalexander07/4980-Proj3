@@ -22,12 +22,25 @@ public class EquipmentController : MonoBehaviour
 
     public event Action<EquipmentType> EquipmentChanged;
 
+    private InventoryController inventory;
+
+    void Awake()
+    {
+        inventory = GetComponent<InventoryController>();
+    }
+
     /// <summary>
     /// Changes the currently equipped item and notifies other systems.
     /// </summary>
     /// <param name="item"> The new equipment type. </param>
     public void SetEquippedItem(EquipmentType item)
     {
+        // Only allow items the player owns, or no equipment.
+        if (item != EquipmentType.None && !inventory.HasItem(item))
+        {
+            return;
+        }
+
         // No change is necessary if the item is already equipped.
         if (equippedItem == item)
         {
@@ -40,11 +53,13 @@ public class EquipmentController : MonoBehaviour
     }
 
     /// <summary>
-    /// Switches to the next available equipment item.
+    /// Switches to the next owned equipment item.
     /// </summary>
-    /// <param name="availableItems"> Equipment the player currently possesses. </param>
-    public void SwitchToNextItem(List<EquipmentType> availableItems)
+    public void SwitchToNextItem()
     {
+        // Get the equipment the player currently owns.
+        List<EquipmentType> availableItems = inventory.GetOwnedItems();
+
         // Cannot switch equipment if the player has no items.
         if (availableItems.Count == 0)
         {
@@ -62,11 +77,13 @@ public class EquipmentController : MonoBehaviour
     }
 
     /// <summary>
-    /// Switches to the previous available equipment item.
+    /// Switches to the previous owned equipment item.
     /// </summary>
-    /// <param name="availableItems"> equipment the player currently possesses. </param>
-    public void SwitchToPreviousItem(List<EquipmentType> availableItems)
+    public void SwitchToPreviousItem()
     {
+        // Get the equipment the player currently owns.
+        List<EquipmentType> availableItems = inventory.GetOwnedItems();
+
         // Cannot switch equipment if the player has no items.
         if (availableItems.Count == 0)
         {
