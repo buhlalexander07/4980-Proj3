@@ -6564,7 +6564,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 941688132964950165, guid: 5347a3121f0044b4996934740873557a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1826170574}
   m_SourcePrefab: {fileID: 100100000, guid: 5347a3121f0044b4996934740873557a, type: 3}
 --- !u!1001 &1687832278
 PrefabInstance:
@@ -7222,6 +7225,19 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 941688132964950165, guid: 5347a3121f0044b4996934740873557a, type: 3}
   m_PrefabInstance: {fileID: 1682308754}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1826170574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1826170572}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f928a55f775a0a7428e41f9012feb264, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryController
+  startingItems: 0100000002000000
 --- !u!1001 &1901647990
 PrefabInstance:
   m_ObjectHideFlags: 0

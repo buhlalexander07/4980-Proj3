@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections.Generic;
 
 // Tests equipment changes and their notifications.
 public class EquipmentTestListener : MonoBehaviour
@@ -13,68 +12,24 @@ public class EquipmentTestListener : MonoBehaviour
 
     private void Start()
     {
-        // Equip the lead.
-        equipmentController.SetEquippedItem(EquipmentType.Lead);
+        InventoryController inventory = equipmentController.GetComponent<InventoryController>();
 
-        // Try equipping the same item again.
-        equipmentController.SetEquippedItem(EquipmentType.Lead);
+        // Acquire two items for testing.
+        inventory.AcquireItem(EquipmentType.Lead);
+        inventory.AcquireItem(EquipmentType.Lantern);
 
-        // Switch to the lantern.
-        equipmentController.SetEquippedItem(EquipmentType.Lantern);
-
-        Debug.Log("Final equipment: " + equipmentController.EquippedItem);
-
-        // Test switching between available equipment items.
-        List<EquipmentType> availableItems = new List<EquipmentType>
-        {
-            EquipmentType.Lead,
-            EquipmentType.Lantern,
-            EquipmentType.Pitchfork
-        };
-
-        equipmentController.SwitchToNextItem(availableItems);
-        equipmentController.SwitchToNextItem(availableItems);
-        equipmentController.SwitchToNextItem(availableItems);
-
-        Debug.Log("Final item after switching: " + equipmentController.EquippedItem);
-
-        // Test switching backward through available equipment.
-        equipmentController.SwitchToPreviousItem(availableItems);
-        equipmentController.SwitchToPreviousItem(availableItems);
-        equipmentController.SwitchToPreviousItem(availableItems);
-
-        Debug.Log("Final item after reverse switching: " + equipmentController.EquippedItem);
-
-        // Test switching with no available equipment
-        List<EquipmentType> emptyItems = new List<EquipmentType>();
-
-        equipmentController.SwitchToNextItem(emptyItems);
-        equipmentController.SwitchToPreviousItem(emptyItems);
-
-        Debug.Log("After empty list: " + equipmentController.EquippedItem);
-
-        // Test switching when nothing is equipped.
+        // Test forward switching from no equipment.
         equipmentController.SetEquippedItem(EquipmentType.None);
-        equipmentController.SwitchToNextItem(availableItems);
-
+        equipmentController.SwitchToNextItem();
         Debug.Log("Forward from None: " + equipmentController.EquippedItem);
 
-        equipmentController.SetEquippedItem(EquipmentType.None);
-        equipmentController.SwitchToPreviousItem(availableItems);
+        // Switch to the next owned item.
+        equipmentController.SwitchToNextItem();
+        Debug.Log("Next item: " + equipmentController.EquippedItem);
 
-        Debug.Log("Backward from None: " + equipmentController.EquippedItem);
-
-        // Test switching when only one item is available.
-        List<EquipmentType> oneItem = new List<EquipmentType>
-        {
-            EquipmentType.Gun
-        };
-
-        equipmentController.SetEquippedItem(EquipmentType.Gun);
-        equipmentController.SwitchToNextItem(oneItem);
-        equipmentController.SwitchToPreviousItem(oneItem);
-
-        Debug.Log("After single-item switching: " + equipmentController.EquippedItem);
+        // Test reverse switching.
+        equipmentController.SwitchToPreviousItem();
+        Debug.Log("Previous item: " + equipmentController.EquippedItem);
     }
 
     private void OnDisable()
