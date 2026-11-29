@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 6193203091183967942}
   - component: {fileID: 8037742434690464501}
   - component: {fileID: 4738772162149546301}
+  - component: {fileID: 2274927418622965946}
   m_Layer: 0
   m_Name: TestPlayer
   m_TagString: Untagged
@@ -247,10 +248,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7bbaef9764993048996ea70b9a54f10, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHUD
+  timer: {fileID: 0}
+  animalRecoveryTracker: {fileID: 0}
   pixelFont: {fileID: 0}
   textColor: {r: 0.85, g: 0.82, b: 0.74, a: 1}
   normalColor: {r: 0.85, g: 0.82, b: 0.74, a: 0.6}
   aimingColor: {r: 0.62, g: 0.72, b: 0.42, a: 1}
+--- !u!114 &2274927418622965946
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 941688132964950165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f43d50e8323fd6a42905cd15212d4223, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LanternController
 --- !u!1 &4027703812853398156
 GameObject:
   m_ObjectHideFlags: 0
