@@ -20,12 +20,17 @@ public class WanderingAIComponent : MonoBehaviour
     [SerializeField] private float speedMult = 2f;
 
     private Vector3 goalPos;
+    private Animator animator;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
         recovery = GetComponent<AnimalRecovery>();
+        if (GetComponent<Animator>())
+        {
+            animator = GetComponent<Animator>();
+        }
 
         normalSpeed = agent.speed;
     }
@@ -81,6 +86,11 @@ public class WanderingAIComponent : MonoBehaviour
         {
             agent.destination = goalPos;
             goalUpdated = false;
+        }
+
+        if (canMove && animator)
+        {
+            animator.SetBool("isWalking", true);
         }
     }
 
