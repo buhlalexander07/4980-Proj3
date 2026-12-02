@@ -151,7 +151,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WanderingAIComponent
   herdCenter: {fileID: 0}
   barnCenter: {fileID: 0}
-  wanderRadius: 10
+  wanderRadius: 7.5
   wanderChance: 0.005
   speedMult: 2
 --- !u!114 &6824430811753694080
@@ -166,7 +166,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9bea8105866ce94d8fa41dbefa3bda1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimalRecovery
-  escapeChance: 200000
+  escapeChance: 400000
 --- !u!114 &5644082030863236413
 MonoBehaviour:
   m_ObjectHideFlags: 0

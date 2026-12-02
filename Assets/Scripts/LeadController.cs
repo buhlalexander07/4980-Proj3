@@ -32,6 +32,7 @@ public class LeadController : MonoBehaviour
         if (cam != null)
         {
             Ray ray = new Ray(cam.transform.position, cam.transform.forward);
+            Debug.DrawRay(cam.transform.position, cam.transform.forward * 20);
             if (Physics.Raycast(ray, out RaycastHit hoverHit, reachDistance))
             {
                 // Show an interactable crosshair only for eligible objects.

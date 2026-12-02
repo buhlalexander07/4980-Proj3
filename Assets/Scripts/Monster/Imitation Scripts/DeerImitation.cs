@@ -12,7 +12,7 @@ public class DeerImitation : MonsterTransform
     private bool goalUpdated = false;
     private bool canMove = true;
     private bool following = true;
-    private float activeRadius;
+    [SerializeField] private float activeRadius;
     private float counter;
 
     private Vector3 goalPos;
@@ -60,7 +60,15 @@ public class DeerImitation : MonsterTransform
         counter += Time.fixedDeltaTime;
         if (counter >= wanderRadiusShrinkRate)
         {
-            activeRadius -= 1f;
+            if (activeRadius > 0)
+            {
+                activeRadius -= 1f;
+            }
+            else
+            {
+                activeRadius = 0;
+            }
+            counter = 0;
         }
     }
 
