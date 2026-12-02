@@ -19,6 +19,7 @@ public class PlayerHUD : MonoBehaviour
     public Color aimingColor = new Color(0.62f, 0.72f, 0.42f); // sickly green
 
     LeadController leadController;
+    EquipmentController equipmentController;
 
     // HUD pieces (created in BuildHUD)
     Image crosshair;
@@ -31,6 +32,7 @@ public class PlayerHUD : MonoBehaviour
     void Awake()
     {
         leadController = GetComponent<LeadController>();
+        equipmentController = GetComponent<EquipmentController>();
         animalRecoveryTracker.ProgressChanged += SetAnimalCount;
         BuildHUD();
     }
@@ -41,7 +43,7 @@ public class PlayerHUD : MonoBehaviour
         timerText.text = "--:--";
         leadPrompt.text = "";
         animalCountText.text = "ANIMALS -/-";
-        SetEquippedItem("None", null);
+        SetEquippedItem(equipmentController.EquippedItem.ToString(), null);
     }
 
     void Update()
@@ -183,5 +185,23 @@ public class PlayerHUD : MonoBehaviour
         {
             itemIcon.enabled = false;
         }
+    }
+
+    void OnEnable()
+    {
+        // Listen for changes to the player's equipped item.
+        equipmentController.EquipmentChanged += OnEquipmentChanged;
+    }
+
+    void OnDisable()
+    {
+        // Stop listening when the HUD is disabled.
+        equipmentController.EquipmentChanged -= OnEquipmentChanged;
+    }
+
+    void OnEquipmentChanged(EquipmentType item)
+    {
+        // Display the currently equipped item's name
+        SetEquippedItem(item.ToString(), null);
     }
 }
