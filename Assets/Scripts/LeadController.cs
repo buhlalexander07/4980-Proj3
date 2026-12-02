@@ -4,12 +4,22 @@ using UnityEngine.InputSystem;
 public class LeadController : MonoBehaviour
 {
     [SerializeField] float reachDistance = 3f;
+    [SerializeField] private EquipmentController equipmentController;
 
     Leadable current;   // the animal we're leading right now, null if none
-    bool aimingAtAnimal;  // true when the crosshair is over a leadable in reach
+    public bool aimingAtAnimal;  // true when the crosshair is over a leadable in reach
+    public bool AimingAtAnimal => aimingAtAnimal;
+    public bool IsLeading => current != null;
 
     void Update()
     {
+        // Release the animal if the Lead is no longer equipped.
+        if (current != null && (equipmentController == null || equipmentController.EquippedItem != EquipmentType.Lead))
+        {
+            current.StopLeading();
+            current = null;
+        }
+
         var mouse = Mouse.current;
         if (mouse == null)
         {
@@ -26,7 +36,7 @@ public class LeadController : MonoBehaviour
             {
                 // Show an interactable crosshair only for eligible objects.
                 Leadable animal = hoverHit.collider.GetComponentInParent<Leadable>();
-                aimingAtAnimal = animal != null && animal.CanInteract;
+                aimingAtAnimal = CanInteractWith(animal);
             }
         }
 
@@ -50,6 +60,12 @@ public class LeadController : MonoBehaviour
         }
     }
 
+    private bool CanInteractWith(Leadable animal)
+    {
+        // All animal interactions require the Lead, including disguised monsters.
+        return animal != null && equipmentController != null && equipmentController.EquippedItem == EquipmentType.Lead;
+    }
+
     /// <summary>
     /// Attempts to interact with an eligible animal in front of the player.
     /// Normal animals begin following, while monsters handle their own interaction.
@@ -68,9 +84,8 @@ public class LeadController : MonoBehaviour
         {
             Leadable animal = hit.collider.GetComponentInParent<Leadable>();
 
-            // Ignore objects that cannot be interacted with,
-            // including animals that have already been recovered.
-            if (animal == null || !animal.CanInteract)
+            // Ignore objects that cannot be interacted with
+            if (!CanInteractWith(animal))
             {
                 return;
             }
@@ -80,7 +95,7 @@ public class LeadController : MonoBehaviour
             animal.StartLeading(transform);
 
             // Track an animal only if it actually started following.
-            // Monsters and recovered animals never become current.
+            // Monsters trigger their attack instead of following.
             if (animal.IsBeingLed)
             {
                 current = animal;

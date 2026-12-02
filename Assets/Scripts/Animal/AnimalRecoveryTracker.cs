@@ -5,7 +5,7 @@ using UnityEngine;
 // Tracks recovery progress across a group of animals.
 // Announces progress and completion without depending on a specific game manager.
 [DisallowMultipleComponent]
-public class AnimalRecoveryTracker : MonoBehaviour
+public class AnimalRecoveryTracker : IPublisher
 {
     // Animals already placed in the scene can be assigned through the Inspector.
     // Animals spawned at runtime can be added through RegisterAnimal().
@@ -39,6 +39,11 @@ public class AnimalRecoveryTracker : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        ProgressChanged?.Invoke(RecoveredCount, TotalAnimals);
+    }
+
     /// <summary>
     /// Adds an animal to recovery tracking and listens for its recovery event.
     /// Animals already recovered when registered are counted immediately.
@@ -62,6 +67,7 @@ public class AnimalRecoveryTracker : MonoBehaviour
 
         // Listen for future recovery events from this animal.
         animal.Recovered += HandleAnimalRecovered;
+        animal.Escaped += HandleAnimalEscaped;
 
         // Notify listeners that the total population has changed.
         ProgressChanged?.Invoke(RecoveredCount, TotalAnimals);
@@ -85,6 +91,7 @@ public class AnimalRecoveryTracker : MonoBehaviour
         // AnimalRecovery.TryRecover() fires its event only once,
         // so each registered animal contributes at most one recovery.
         RecoveredCount++;
+        NotifySubscribers("recovered");
 
         // Notify listeners before checking whether recovery is complete.
         ProgressChanged?.Invoke(RecoveredCount, TotalAnimals);
@@ -93,6 +100,19 @@ public class AnimalRecoveryTracker : MonoBehaviour
         {
             AllRecovered?.Invoke();
         }
+    }
+
+    private void HandleAnimalEscaped(AnimalRecovery animal)
+    {
+        if (!trackedAnimals.Contains(animal))
+        {
+            return;
+        }
+
+        RecoveredCount--;
+        NotifySubscribers("escaped");
+
+        ProgressChanged?.Invoke(RecoveredCount, TotalAnimals);
     }
 
     /// <summary>

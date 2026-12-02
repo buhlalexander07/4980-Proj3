@@ -1,4 +1,6 @@
+using System.Threading;
 using TMPro;
+// using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 
 public class GlobalTimer : MonoBehaviour
@@ -8,15 +10,11 @@ public class GlobalTimer : MonoBehaviour
     [SerializeField] private float curr_time;
     private bool paused;
     private bool completed;
-    [SerializeField] private TextMeshProUGUI timer_text;
+    //[SerializeField] private TextMeshProUGUI timer_text;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        //if (target_time < 0)
-        //{
-        //    target_time = default_time;
-        //}
         target_time = default_time;
         curr_time = 0;
         paused = false;
@@ -26,7 +24,7 @@ public class GlobalTimer : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        UpdateTimerDisplay();   
+        //UpdateTimerDisplay();
         if (!paused)
         {
             curr_time += Time.deltaTime;
@@ -51,6 +49,10 @@ public class GlobalTimer : MonoBehaviour
         paused = false;
     }
 
+    public float GetTargetTime()
+    {
+        return target_time;
+    }
     public void SetTargetTime(float new_time)
     {
         target_time = new_time;
@@ -75,18 +77,46 @@ public class GlobalTimer : MonoBehaviour
         curr_time += 30.0f;
     }
 
-    private void UpdateTimerDisplay()
+    public bool IsGameOver()
     {
-        if (timer_text != null)
-        {
-            if (completed)
-            {
-                timer_text.text = "TIME UP";
-            }
-            else
-            {
-                timer_text.text = curr_time.ToString("F2") + "s";
-            }
-        }
+        return curr_time >= target_time;
+    }
+
+    //private void UpdateTimerDisplay()
+    //{
+    //    if (timer_text != null)
+    //    {
+    //        if (completed)
+    //        {
+    //            // timer_text.text = "TIME UP";
+    //            // timer_text.color = Color.white;
+    //        }
+    //        else
+    //        {
+    //            timer_text.text = FormatTime(target_time - curr_time);
+    //            if (GetPercentageDone() >= 75.0f)
+    //            {
+    //                timer_text.color = Color.red;
+    //            }
+    //            else
+    //            {
+    //                timer_text.color = new Color(217, 209, 189);
+    //            }
+    //        }
+    //    }
+    //}
+
+    private string FormatTime(float time)
+    {
+        int minutes = Mathf.FloorToInt(time / 60.0f);
+        string minutes_string = minutes.ToString().PadLeft(2, '0');
+        int seconds = Mathf.FloorToInt(time % 60.0f);
+        string seconds_string = seconds.ToString().PadLeft(2, '0');
+        return $"{minutes_string}:{seconds_string}";
+    }
+
+    private float GetPercentageDone()
+    {
+        return (curr_time / target_time) * 100.0f;
     }
 }
