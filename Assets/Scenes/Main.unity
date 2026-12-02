@@ -3286,6 +3286,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1349643558252218331, guid: 616ba8e1b562bb14ba830a706bbb2bae, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1826170572}
+    - target: {fileID: 4196034975416502879, guid: 616ba8e1b562bb14ba830a706bbb2bae, type: 3}
+      propertyPath: trackedEntity
+      value: 
+      objectReference: {fileID: 1826170572}
     - target: {fileID: 6524112207790877477, guid: 616ba8e1b562bb14ba830a706bbb2bae, type: 3}
       propertyPath: m_Name
       value: MonsterDeer
