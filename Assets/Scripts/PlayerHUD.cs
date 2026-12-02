@@ -42,7 +42,12 @@ public class PlayerHUD : MonoBehaviour
         // Placeholder values
         timerText.text = "--:--";
         leadPrompt.text = "";
-        animalCountText.text = "ANIMALS -/-";
+
+        // this line was causing a bug in the build
+        // animalCountText.text = "ANIMALS -/-";
+        SetAnimalCount(animalRecoveryTracker.RecoveredCount, animalRecoveryTracker.TotalAnimals);
+
+        
         SetEquippedItem(equipmentController.EquippedItem.ToString(), null);
     }
 
