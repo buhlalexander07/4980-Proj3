@@ -30,5 +30,11 @@ public class EquipmentLeadTestInput : MonoBehaviour
         {
             equipmentController.SetEquippedItem(EquipmentType.Lantern);
         }
+
+        // Press 3 to equip the pitchfork
+        if (keyboard.digit3Key.wasPressedThisFrame)
+        {
+            equipmentController.SetEquippedItem(EquipmentType.Pitchfork);
+        }
     }
 }
