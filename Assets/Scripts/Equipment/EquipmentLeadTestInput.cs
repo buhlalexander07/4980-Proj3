@@ -36,5 +36,11 @@ public class EquipmentLeadTestInput : MonoBehaviour
         {
             equipmentController.SetEquippedItem(EquipmentType.Pitchfork);
         }
+
+        // Press 4 to equip the gun.
+        if (keyboard.digit4Key.wasPressedThisFrame)
+        {
+            equipmentController.SetEquippedItem(EquipmentType.Gun);
+        }
     }
 }
