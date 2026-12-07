@@ -1,3 +1,4 @@
+using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -15,6 +16,7 @@ public class WanderingAIComponent : MonoBehaviour
     private bool canMove = true;
     private bool wandering = true;
     private bool returningToHome = false;
+    private bool returningToBarn = false;
 
     private float normalSpeed;
     [SerializeField] private float speedMult = 2f;
@@ -56,12 +58,23 @@ public class WanderingAIComponent : MonoBehaviour
                 returningToHome = true;
             }
         }
+        else if (wandering && inBarn && (barnCenter.position - transform.position).magnitude > wanderRadius + 0.25f)
+        {
+            // Used AI to debug why animals were leaving the barn even when the dice roll wasn't rolling
+            if (!returningToBarn)
+            {
+                goalPos = barnCenter.position;
+                goalUpdated = true;
+                returningToBarn = true;
+            }
+        }
         else if (wandering)
         {
             //Wandering state/Barn state
                 
             //We've made it back or are in the barn if we enter this branch
             returningToHome = false;
+            returningToBarn = false;
 
             if(((inBarn ? barnCenter.position : herdCenter.position) - transform.position).magnitude <= wanderRadius + 0.25f)
             {
@@ -112,6 +125,10 @@ public class WanderingAIComponent : MonoBehaviour
         if (returningToHome)
         {
             returningToHome = false;
+        }
+        if (returningToBarn)
+        {
+            returningToBarn = false;
         }
         Debug.Log("Wandering started");
     }
