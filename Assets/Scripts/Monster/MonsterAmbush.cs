@@ -45,6 +45,8 @@ public class MonsterAmbush : MonoBehaviour
     private MonsterStalking stalking;
     private NavMeshAgent agent;
     private Knockout knockout;
+    private MonsterWeaponReaction weaponReaction;
+
     private float phaseStart;
     private float cooldownEnds;
     private float baseAgentSpeed;
@@ -54,6 +56,7 @@ public class MonsterAmbush : MonoBehaviour
         stalking = GetComponent<MonsterStalking>();
         agent = GetComponent<NavMeshAgent>();
         knockout = FindFirstObjectByType<Knockout>(FindObjectsInactive.Include);
+        weaponReaction = GetComponent<MonsterWeaponReaction>();
         baseAgentSpeed = agent.speed;
 
         if (leadController == null)
@@ -64,6 +67,12 @@ public class MonsterAmbush : MonoBehaviour
 
     void Update()
     {
+        // Fleeing takes priority over all ambush phases.
+        if (weaponReaction != null && weaponReaction.IsFleeing)
+        {
+            return;
+        }
+
         switch (phase)
         {
             case Phase.Idle:
@@ -203,6 +212,19 @@ public class MonsterAmbush : MonoBehaviour
     }
 
     // ---- helpers ----
+    /// <summary>
+    /// Cancels an active ambush when the monster 
+    /// is scared away by a weapon
+    /// </summary>
+    public void InterruptForFleeing()
+    {
+        if (phase == Phase.ClosingIn ||
+            phase == Phase.Intercepting ||
+            phase == Phase.Chasing)
+        {
+            BeginCooldown();
+        }
+    }
 
     private void BeginCooldown()
     {
@@ -263,4 +285,16 @@ public class MonsterAmbush : MonoBehaviour
                              "Check that the eyelid canvas is active and has the Knockout script.");
         }
     }
+
+    // ---------- Visualize the safe area ----------
+    /*
+    private void OnDrawGizmosSelected()
+    {
+        if (barn != null)
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(barn.position, barnSafeRadius);
+        }
+    }
+    */
 }

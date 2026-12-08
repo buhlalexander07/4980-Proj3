@@ -21,6 +21,8 @@ public class Leadable : MonoBehaviour
     // may use Leadable without being recoverable.
     private AnimalRecovery recovery;
     private WanderingAIComponent wanderingAI;
+    private MonsterWeaponReaction weaponReaction;
+
     Transform leader;      // set while being led, null when released
     bool attacking = false;
 
@@ -32,6 +34,7 @@ public class Leadable : MonoBehaviour
     {
         recovery = GetComponent<AnimalRecovery>();
         wanderingAI = GetComponent<WanderingAIComponent>();
+        weaponReaction = GetComponent<MonsterWeaponReaction>();
     }
 
     /// <summary>
@@ -43,6 +46,12 @@ public class Leadable : MonoBehaviour
     {
         if (isMonster)
         {
+            // Prevent monsters from attacking while fleeing.
+            if (weaponReaction != null && weaponReaction.IsFleeing)
+            {
+                return;
+            }
+
             // A monster "attacks" instead of being led.
             attacking = true;
             gameObject.GetComponent<Monster>().Attack();
