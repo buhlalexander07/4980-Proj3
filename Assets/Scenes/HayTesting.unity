@@ -4797,8 +4797,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   animalRecoveryTracker: {fileID: 1948339937}
-  drainRate: 1
-  amountHay: 100
+  drainRate: 0.005
+  amountHay: 0.5
 --- !u!1001 &1103646222
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8177,6 +8177,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b4321a9d2841f0a7bd7283a3e9ef2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  reachDistance: 3
+  hasHay: 0
+  lookingAtBarn: {fileID: 0}
+  lookingAtSupply: {fileID: 0}
 --- !u!4 &1845342781 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1900666672653139773, guid: 637b9d8e13afc084bb4029a6279b7d5f, type: 3}

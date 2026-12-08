@@ -5,9 +5,9 @@ public class BarnHay : MonoBehaviour
     [SerializeField]
     private AnimalRecoveryTracker animalRecoveryTracker;
     [SerializeField]
-    private float drainRate = 0.05f;
+    private float drainRate = 0.005f;
     [SerializeField]
-    private float amountHay = 0.0f;
+    private float amountHay = 0.5f;
     
     void Update()
     {
