@@ -104,6 +104,20 @@ public class LeadController : MonoBehaviour
         }
     }
 
+    // Force-releases the animal being led (used when the monster knocks the
+    // player out).
+    public Leadable ForceRelease()
+    {
+        if (current == null)
+        {
+            return null;
+        }
+        Leadable released = current;
+        current = null;
+        released.StopLeading();
+        return released;
+    }
+
     // Crosshair: a small dot in the center of the screen.
     // White normally, green when you're aiming at an animal in reach.
     void OnGUI()
@@ -115,5 +129,6 @@ public class LeadController : MonoBehaviour
     }
 
     const int size = 6;
+
 }
 
