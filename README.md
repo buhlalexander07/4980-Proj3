@@ -50,3 +50,8 @@ License Agreement: Standard Unity Asset Store EULA
 Made by crownjoshua\
 https://opengameart.org/content/deer-low-poly-rigged \
 License Agreement: None
+
+* Free Pack - Hay Bale\
+Made By: PolyOne Studio\
+https://assetstore.unity.com/packages/3d/props/free-pack-hay-bale-305506 \
+License Agreement: Standard Unity Asset Store EULA

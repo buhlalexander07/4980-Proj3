@@ -20,6 +20,7 @@ public class PlayerHUD : MonoBehaviour
 
     LeadController leadController;
     EquipmentController equipmentController;
+    HayController hayController;
 
     // HUD pieces (created in BuildHUD)
     Image crosshair;
@@ -33,6 +34,7 @@ public class PlayerHUD : MonoBehaviour
     {
         leadController = GetComponent<LeadController>();
         equipmentController = GetComponent<EquipmentController>();
+        hayController = GetComponent<HayController>();
         animalRecoveryTracker.ProgressChanged += SetAnimalCount;
         BuildHUD();
     }
@@ -150,6 +152,30 @@ public class PlayerHUD : MonoBehaviour
         else if (leadController.AimingAtAnimal)
         {
             leadPrompt.text = "HOLD LEFT CLICK TO LEAD";
+        }
+        else if (hayController.lookingAtSupply)
+        {
+            if (hayController.CanTakeHay())
+            {
+                leadPrompt.text = "PRESS E TO TAKE HAY (" + hayController.lookingAtSupply.GetHayAmount() + " Hay)";
+            } else
+            {
+                leadPrompt.text = "(" + hayController.lookingAtSupply.GetHayAmount() + " Hay)";
+            }
+        }
+        else if (hayController.lookingAtBarn)
+        {
+            if (hayController.CanDepositHay())
+            {
+                leadPrompt.text = "PRESS E TO DEPOSIT HAY (" + Mathf.CeilToInt(hayController.lookingAtBarn.GetHayAmount()) + " Hay)";
+            } else if (hayController.lookingAtBarn.IsFull())
+            {
+                leadPrompt.text = "CANNOT DEPOSIT, BALE FULL (" + Mathf.CeilToInt(hayController.lookingAtBarn.GetHayAmount()) + " Hay)";
+            } else
+            {
+                // Used AI to figure out how to convert to integer and take ceiling
+                leadPrompt.text = "(" + Mathf.CeilToInt(hayController.lookingAtBarn.GetHayAmount()) + " Hay)";
+            }
         }
         else
         {

@@ -16,9 +16,16 @@ public class AnimalRecovery : MonoBehaviour
     public event Action<AnimalRecovery> Escaped;
     [SerializeField] private int escapeChance = 1;
 
+    private BarnHay barnHay;
+
+    void Start()
+    {
+        barnHay = FindFirstObjectByType<BarnHay>();
+    }
+
     private void FixedUpdate()
     {
-        if (IsRecovered && UnityEngine.Random.Range(0, escapeChance) == 0)
+        if (IsRecovered && (!barnHay || barnHay.IsEmpty()) && UnityEngine.Random.Range(0, escapeChance) == 0)
         {
             Escape();
         }
