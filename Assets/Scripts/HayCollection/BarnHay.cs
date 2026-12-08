@@ -1,0 +1,37 @@
+using UnityEngine;
+
+public class BarnHay : MonoBehaviour
+{
+    [SerializeField]
+    private AnimalRecoveryTracker animalRecoveryTracker;
+    [SerializeField]
+    private float drainRate = 0.05f;
+    [SerializeField]
+    private float amountHay = 0.0f;
+    
+    void Update()
+    {
+        int cowCount = animalRecoveryTracker.RecoveredCount;
+        // AI helped me come up with this formula
+        amountHay -= drainRate * cowCount * Time.deltaTime;
+        if (IsEmpty())
+        {
+            amountHay = 0.0f;
+        }
+    }
+
+    public bool IsEmpty()
+    {
+        return amountHay <= 0.0f;
+    }
+
+    public void Deposit()
+    {
+        amountHay += 1;
+    }
+
+    public float GetHayAmount()
+    {
+        return amountHay;
+    }
+}
