@@ -19,7 +19,8 @@ public class HayController : MonoBehaviour
         {
             Ray ray = new Ray(cam.transform.position, cam.transform.forward);
             Debug.DrawRay(cam.transform.position, cam.transform.forward * 20);
-            if (Physics.Raycast(ray, out RaycastHit hoverHit, reachDistance))
+            // Used AI to debug why the barn look at was not registering best
+            if (Physics.Raycast(ray, out RaycastHit hoverHit, reachDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
             {
                 lookingAtBarn = hoverHit.collider.GetComponentInParent<BarnHay>();
                 lookingAtSupply = hoverHit.collider.GetComponentInParent<SupplyHay>();

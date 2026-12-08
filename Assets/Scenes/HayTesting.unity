@@ -7474,6 +7474,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 941688132964950165, guid: 5347a3121f0044b4996934740873557a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1826170576}
+    - targetCorrespondingSourceObject: {fileID: 941688132964950165, guid: 5347a3121f0044b4996934740873557a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1826170588}
   m_SourcePrefab: {fileID: 100100000, guid: 5347a3121f0044b4996934740873557a, type: 3}
 --- !u!1001 &1687832278
 PrefabInstance:
@@ -8162,6 +8165,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7146cb7fd7756f841bc6c3d1d85f1247, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunController
+--- !u!114 &1826170588
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1826170572}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f0b4321a9d2841f0a7bd7283a3e9ef2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!4 &1845342781 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1900666672653139773, guid: 637b9d8e13afc084bb4029a6279b7d5f, type: 3}
