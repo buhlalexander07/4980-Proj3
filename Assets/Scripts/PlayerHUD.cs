@@ -153,7 +153,7 @@ public class PlayerHUD : MonoBehaviour
         {
             leadPrompt.text = "HOLD LEFT CLICK TO LEAD";
         }
-        else if (hayController.lookingAtSupply)
+        else if (hayController != null && hayController.lookingAtSupply)
         {
             if (hayController.CanTakeHay())
             {
@@ -163,7 +163,7 @@ public class PlayerHUD : MonoBehaviour
                 leadPrompt.text = "(" + hayController.lookingAtSupply.GetHayAmount() + " Hay)";
             }
         }
-        else if (hayController.lookingAtBarn)
+        else if (hayController != null && hayController.lookingAtBarn)
         {
             if (hayController.CanDepositHay())
             {
