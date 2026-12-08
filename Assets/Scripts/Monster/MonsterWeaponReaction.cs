@@ -15,9 +15,13 @@ public class MonsterWeaponReaction : MonoBehaviour
     [SerializeField] private float fleeAngularSpeed = 360f;
     [SerializeField] private float fleeAcceleration = 6f;
 
+    [Header("Gun")]
+    [SerializeField] private float gunScareRadius = 15f; 
+
     private MonsterStalking stalking;
     private NavMeshAgent agent;
     private PitchforkController pitchforkController;
+    private GunController gunController;
     private MonsterAmbush ambush;
 
     private float fleeEnds;
@@ -34,16 +38,19 @@ public class MonsterWeaponReaction : MonoBehaviour
         ambush = GetComponent<MonsterAmbush>();
 
         pitchforkController = stalking.TrackedEntity.GetComponent<PitchforkController>();
+        gunController = stalking.TrackedEntity.GetComponent<GunController>();
     }
 
     void OnEnable()
     {
         pitchforkController.PokeHit += OnPokeHit;
+        gunController.GunFired += OnGunFired;
     }
 
     void OnDisable()
     {
         pitchforkController.PokeHit -= OnPokeHit;
+        gunController.GunFired -= OnGunFired;
     }
 
     void Update()
@@ -62,6 +69,18 @@ public class MonsterWeaponReaction : MonoBehaviour
         if (target.GetComponentInParent<MonsterWeaponReaction>() == this)
         {
             StartFleeing(stalking.TrackedEntity.position);
+        }
+    }
+    
+    /// <summary>
+    /// Scares this monster if a gunshot occurs withing hearing range.
+    /// </summary>
+    /// <param name="shotPosition"> The world position of the gunshot. </param>
+    private void OnGunFired(Vector3 shotPosition)
+    {
+        if (Vector3.Distance(transform.position, shotPosition) <= gunScareRadius)
+        {
+            StartFleeing(shotPosition);
         }
     }
 
