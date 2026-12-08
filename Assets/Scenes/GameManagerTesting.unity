@@ -862,6 +862,8 @@ MonoBehaviour:
   closeTime: 0.08
   holdTime: 0.15
   openTime: 0.3
+  autoFit: 1
+  debugLog: 1
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0

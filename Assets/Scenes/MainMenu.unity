@@ -1819,6 +1819,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 171901774945212202, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
+      propertyPath: sceneNames.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 171901774945212202, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
+      propertyPath: 'sceneNames.Array.data[0]'
+      value: Main
+      objectReference: {fileID: 0}
+    - target: {fileID: 171901774945212202, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
+      propertyPath: 'sceneNames.Array.data[1]'
+      value: Main
+      objectReference: {fileID: 0}
     - target: {fileID: 1812501098705010975, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
       propertyPath: m_Name
       value: GameManager
