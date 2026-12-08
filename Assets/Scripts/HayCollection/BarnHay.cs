@@ -5,6 +5,8 @@ public class BarnHay : MonoBehaviour
     [SerializeField]
     private AnimalRecoveryTracker animalRecoveryTracker;
     [SerializeField]
+    private float maxHay = 2.0f;
+    [SerializeField]
     private float drainRate = 0.005f;
     [SerializeField]
     private float amountHay = 0.5f;
@@ -33,5 +35,15 @@ public class BarnHay : MonoBehaviour
     public float GetHayAmount()
     {
         return amountHay;
+    }
+
+    public float GetCap()
+    {
+        return maxHay;
+    }
+
+    public bool IsFull()
+    {
+        return amountHay >= maxHay;
     }
 }

@@ -168,6 +168,9 @@ public class PlayerHUD : MonoBehaviour
             if (hayController.CanDepositHay())
             {
                 leadPrompt.text = "PRESS E TO DEPOSIT HAY (" + Mathf.CeilToInt(hayController.lookingAtBarn.GetHayAmount()) + " Hay)";
+            } else if (hayController.lookingAtBarn.IsFull())
+            {
+                leadPrompt.text = "CANNOT DEPOSIT, BALE FULL (" + Mathf.CeilToInt(hayController.lookingAtBarn.GetHayAmount()) + " Hay)";
             } else
             {
                 // Used AI to figure out how to convert to integer and take ceiling

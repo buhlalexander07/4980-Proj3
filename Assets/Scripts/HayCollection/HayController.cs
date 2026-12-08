@@ -49,6 +49,6 @@ public class HayController : MonoBehaviour
 
     public bool CanDepositHay()
     {
-        return hasHay && lookingAtBarn;
+        return hasHay && lookingAtBarn && ! lookingAtBarn.IsFull();
     }
 }
