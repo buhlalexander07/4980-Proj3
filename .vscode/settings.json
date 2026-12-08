@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "ExtraAnimal.slnx"
+    "dotnet.defaultSolution": "4980-Proj3.slnx"
 }
