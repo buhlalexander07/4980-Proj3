@@ -1,18 +1,57 @@
 # 4980-Proj3
-
 # 4980-Proj3
-
 # Asset Credits
+* Low-Poly Simple Nature Pack\
+Made By: JustCreate\
+https://assetstore.unity.com/packages/3d/environments/landscapes/low-poly-simple-nature-pack-162153 \
+License Agreement: Standard Unity Asset Store EULA
 
-Low-Poly Simple Nature Pack
-Made By: JustCreate
-https://assetstore.unity.com/packages/3d/environments/landscapes/low-poly-simple-nature-pack-162153
+* Low Poly Fence Pack\
+Made By: Broken Vector\
+https://assetstore.unity.com/packages/3d/props/exterior/low-poly-fence-pack-61661#reviews \
 License Agreement: Standard Unity Asset Store EULA
-Low Poly Fence Pack
-Made By: Broken Vector
-https://assetstore.unity.com/packages/3d/props/exterior/low-poly-fence-pack-61661#reviews
+
+* The Barn\
+Made by Studio Krokidana\
+https://assetstore.unity.com/packages/3d/environments/the-barn-86222 \
 License Agreement: Standard Unity Asset Store EULA
-Free Pack - Hay Bale
-Made By: PolyOne Studio
-https://assetstore.unity.com/packages/3d/props/free-pack-hay-bale-305506
+
+* Polygon Trees\
+Made by Alebrijes Studio\
+https://assetstore.unity.com/packages/3d/vegetation/trees/polygon-trees-224068 \
+License Agreement: Standard Unity Asset Store EULA
+
+* Farm Environment\
+Made by Marpa Studio\
+https://assetstore.unity.com/packages/3d/environments/farm-environment-313619 \
+License Agreement: Standard Unity Asset Store EULA
+
+* Horse Stable\
+Made by ta.holovan\
+https://sketchfab.com/3d-models/horse-stable-c510f246b5b44027b4fa52f44982aa73 \
+License Agreement: CC Attribution
+
+* Birches and Farm - Retro, Low Poly\
+Made by Dreamplex
+https://assetstore.unity.com/packages/3d/environments/birches-and-farm-retro-low-poly-290424 \
+License Agreement: Standard Unity Asset Store EULA
+
+* LowPoly Animated Animals\
+Made by Quaternius\
+https://quaternius.itch.io/lowpoly-animated-animals \
+License Agreement: Creative Commons Zero v1.0 Universal
+
+* Farm Life Lite | Free Animated Low Poly Farm Animals | Chicken & Goat\
+Made by Backrock Studios\
+https://assetstore.unity.com/packages/3d/characters/animals/farm-life-lite-free-animated-low-poly-farm-animals-chicken-goat-418282 \
+License Agreement: Standard Unity Asset Store EULA
+
+* Deer Low Poly (Rigged)\
+Made by crownjoshua\
+https://opengameart.org/content/deer-low-poly-rigged \
+License Agreement: None
+
+* Free Pack - Hay Bale\
+Made By: PolyOne Studio\
+https://assetstore.unity.com/packages/3d/props/free-pack-hay-bale-305506 \
 License Agreement: Standard Unity Asset Store EULA
