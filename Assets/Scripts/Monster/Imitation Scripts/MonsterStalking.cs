@@ -27,6 +27,7 @@ public class MonsterStalking : MonsterTransform
     private Vector3 goalPos;
     private Animator animator;
     private Monster attackBehavior;
+    private MonsterWeaponReaction weaponReaction;
 
     // ---- Ambush hooks -----------------------------------------------------
     // MonsterAmbush (same GameObject) sets an external goal while the player
@@ -46,6 +47,7 @@ public class MonsterStalking : MonsterTransform
             animator = GetComponent<Animator>();
         }
         attackBehavior = GetComponent<Monster>();
+        weaponReaction = GetComponent<MonsterWeaponReaction>();
         activeRadius = wanderRadius;
     }
 
@@ -141,6 +143,12 @@ public class MonsterStalking : MonsterTransform
 
     void OnTriggerEnter(Collider other)
     {
+        // Prevent contact attacks while fleeing.
+        if (weaponReaction != null && weaponReaction.IsFleeing)
+        {
+            return;
+        }
+
         if (other.tag == "Player" && Time.time >= nextAttackAllowedTime)
         {
             nextAttackAllowedTime = Time.time + attackGracePeriod;
