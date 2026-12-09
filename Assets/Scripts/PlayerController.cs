@@ -31,6 +31,8 @@ public class PlayerController : MonoBehaviour
     InputAction jumpAction;
     InputAction sprintAction;
 
+    private bool cursorUnlocked = false;
+
     void Start()
     {
         controller = GetComponent<CharacterController>();
@@ -52,6 +54,13 @@ public class PlayerController : MonoBehaviour
         {
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
+            cursorUnlocked = true;
+        }
+        else if (cursorUnlocked)
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+            cursorUnlocked = false;
         }
 
         Look();
@@ -60,7 +69,7 @@ public class PlayerController : MonoBehaviour
 
     void Look()
     {
-        Vector2 delta = lookAction.ReadValue<Vector2>() * mouseSensitivity;
+        Vector2 delta = lookAction.ReadValue<Vector2>() * mouseSensitivity * MouseSenseController.getSenseMult();
 
         transform.Rotate(0f, delta.x, 0f);
         pitch = Mathf.Clamp(pitch - delta.y, -80f, 80f);

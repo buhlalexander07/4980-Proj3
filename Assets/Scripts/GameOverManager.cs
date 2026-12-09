@@ -8,6 +8,8 @@ public class GameOverManager : ISubscriber
     private TimerNotifier notifier;
     [SerializeField]
     private GameOverCanvas gameOverCanvas;
+    [SerializeField]
+    private GameObject shopCanvas;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -33,4 +35,15 @@ public class GameOverManager : ISubscriber
         }
     }
 
+    public void displayShop()
+    {
+        shopCanvas.SetActive(true);
+        gameOverCanvas.gameObject.SetActive(false);
+    }
+
+    public void hideShop()
+    {
+        shopCanvas.SetActive(false);
+        gameOverCanvas.gameObject.SetActive(true);
+    }
 }

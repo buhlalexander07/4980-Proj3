@@ -4,13 +4,22 @@ using UnityEngine;
 public class LanternController : MonoBehaviour
 {
     private EquipmentController equipmentController;
-    private Light playerLight;
+
+    [SerializeField]
+    private Light lanternLight;
 
     void Awake()
     {
         // Find the equipment controller and existing player light.
         equipmentController = GetComponent<EquipmentController>();
-        playerLight = GetComponent<Light>();
+    }
+
+    private void Start()
+    {
+        if (GameManager.instance.hasLampBrightUpgrade)
+        {
+            lanternLight.intensity *= 1.5f;
+        }
     }
 
     void OnEnable()
@@ -29,6 +38,6 @@ public class LanternController : MonoBehaviour
     private void UpdateLight(EquipmentType item)
     {
         // Only illuminate the surroundings while the Lanter is equipped.
-        playerLight.enabled = item == EquipmentType.Lantern;
+        lanternLight.enabled = item == EquipmentType.Lantern;
     }
 }

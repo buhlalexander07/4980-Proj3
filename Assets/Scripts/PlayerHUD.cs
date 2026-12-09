@@ -27,6 +27,7 @@ public class PlayerHUD : MonoBehaviour
     TextMeshProUGUI leadPrompt;
     TextMeshProUGUI timerText;
     TextMeshProUGUI animalCountText;
+    TextMeshProUGUI moneyText;
     Image itemIcon;
     TextMeshProUGUI itemNameText;
 
@@ -83,8 +84,11 @@ public class PlayerHUD : MonoBehaviour
         leadPrompt = CreateText(hud, "LeadPrompt", new Vector2(0.5f, 0.5f), new Vector2(0, -24), new Vector2(300, 20), 16, TextAlignmentOptions.Center);
         timerText = CreateText(hud, "TimerText", new Vector2(0.5f, 1f), new Vector2(0, -20), new Vector2(120, 32), 32, TextAlignmentOptions.Center);
         animalCountText = CreateText(hud, "AnimalCountText", new Vector2(0f, 1f), new Vector2(90, -18), new Vector2(160, 20), 16, TextAlignmentOptions.Left);
+        moneyText = CreateText(hud, "moneyText", new Vector2(0f, 1f), new Vector2(90, -40), new Vector2(160, 20), 16, TextAlignmentOptions.Left);
         itemIcon = CreateImage(hud, "ItemIcon", new Vector2(1f, 0f), new Vector2(-40, 52), new Vector2(32, 32));
         itemNameText = CreateText(hud, "ItemNameText", new Vector2(1f, 0f), new Vector2(-40, 20), new Vector2(120, 20), 16, TextAlignmentOptions.Center);
+
+        moneyText.text = $"Money: {GameManager.instance.money}";
     }
 
     // Makes a UI image (used for the crosshair and item icon)
@@ -147,11 +151,11 @@ public class PlayerHUD : MonoBehaviour
     {
         if (leadController.IsLeading)
         {
-            leadPrompt.text = "RELEASE LEFT CLICK TO LET GO";
+            leadPrompt.text = "PRESS RIGHT CLICK TO LET GO";
         }
         else if (leadController.AimingAtAnimal)
         {
-            leadPrompt.text = "HOLD LEFT CLICK TO LEAD";
+            leadPrompt.text = "PRESS LEFT CLICK TO START LEAD";
         }
         else if (hayController != null && hayController.lookingAtSupply)
         {
