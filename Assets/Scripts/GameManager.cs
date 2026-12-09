@@ -6,7 +6,7 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
 
-    public int money = 1;
+    public int money = 0;
 
     // Upgrades
     public bool hasLampBrightUpgrade = false;
