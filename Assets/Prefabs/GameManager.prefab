@@ -44,5 +44,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4aefa580753b73841bafddeede2661e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  money: 0
+  hasLampBrightUpgrade: 0
+  hasPitchforkUpgrade: 0
+  hasGunUpgrade: 0
+  hasMultiLead: 0
+  hasStakedLead: 0
+  hasNoEscapeUpgrade: 0
   sceneNames:
   - Main

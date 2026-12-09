@@ -14,6 +14,14 @@ public class LanternController : MonoBehaviour
         equipmentController = GetComponent<EquipmentController>();
     }
 
+    private void Start()
+    {
+        if (GameManager.instance.hasLampBrightUpgrade)
+        {
+            lanternLight.intensity *= 1.5f;
+        }
+    }
+
     void OnEnable()
     {
         // Listen for equipment changes and set the initial light state.

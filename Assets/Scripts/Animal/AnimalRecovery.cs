@@ -25,7 +25,7 @@ public class AnimalRecovery : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (IsRecovered && (!barnHay || barnHay.IsEmpty()) && UnityEngine.Random.Range(0, escapeChance) == 0)
+        if (!GameManager.instance.hasNoEscapeUpgrade && IsRecovered && (!barnHay || barnHay.IsEmpty()) && UnityEngine.Random.Range(0, escapeChance) == 0)
         {
             Escape();
         }

@@ -8,12 +8,20 @@ public class InventoryController : MonoBehaviour
 
     private List<EquipmentType> ownedItems = new List<EquipmentType>();
 
-    void Awake()
+    void Start()
     {
         // Give the player any equipment assigned in the Inspector.
         foreach (EquipmentType item in startingItems)
         {
-            AcquireItem(item);
+            if (item == EquipmentType.Lead || item == EquipmentType.Lantern)
+            {
+                AcquireItem(item);
+            }
+            else if (item == EquipmentType.Pitchfork && GameManager.instance.hasPitchforkUpgrade
+                || item == EquipmentType.Gun && GameManager.instance.hasGunUpgrade)
+            {
+                AcquireItem(item);
+            }
         }
     }
 

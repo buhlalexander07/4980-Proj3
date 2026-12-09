@@ -6,7 +6,15 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
 
-    private int money = 0;
+    public int money = 1;
+
+    // Upgrades
+    public bool hasLampBrightUpgrade = false;
+    public bool hasPitchforkUpgrade = false;
+    public bool hasGunUpgrade = false;
+    public bool hasMultiLead = false;
+    public bool hasStakedLead = false;
+    public bool hasNoEscapeUpgrade = false;
 
     [SerializeField] private List<string> sceneNames;
     private int day = 0;
@@ -26,15 +34,5 @@ public class GameManager : MonoBehaviour
     public void loadNextScene()
     {
         SceneManager.LoadScene(sceneNames[day++]);
-    }
-
-    public int getMoney()
-    {
-        return money;
-    }
-
-    public void setMoney(int money)
-    {
-        this.money = money;
     }
 }

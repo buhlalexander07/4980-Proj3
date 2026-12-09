@@ -6,20 +6,14 @@ public class LeadController : MonoBehaviour
     [SerializeField] float reachDistance = 3f;
     [SerializeField] private EquipmentController equipmentController;
 
-    Leadable current;   // the animal we're leading right now, null if none
+    public Leadable current;   // the animal we're leading right now, null if none
+    public Leadable current2;
     public bool aimingAtAnimal;  // true when the crosshair is over a leadable in reach
     public bool AimingAtAnimal => aimingAtAnimal;
-    public bool IsLeading => current != null;
+    public bool IsLeading => current != null || current2 != null;
 
     void Update()
     {
-        // Release the animal if the Lead is no longer equipped.
-        if (current != null && (equipmentController == null || equipmentController.EquippedItem != EquipmentType.Lead))
-        {
-            current.StopLeading();
-            current = null;
-        }
-
         var mouse = Mouse.current;
         if (mouse == null)
         {
@@ -33,10 +27,11 @@ public class LeadController : MonoBehaviour
         {
             Ray ray = new Ray(cam.transform.position, cam.transform.forward);
             Debug.DrawRay(cam.transform.position, cam.transform.forward * 20);
+            Leadable animal;
             if (Physics.Raycast(ray, out RaycastHit hoverHit, reachDistance))
             {
                 // Show an interactable crosshair only for eligible objects.
-                Leadable animal = hoverHit.collider.GetComponentInParent<Leadable>();
+                animal = hoverHit.collider.GetComponentInParent<Leadable>();
                 aimingAtAnimal = CanInteractWith(animal);
             }
         }
@@ -44,19 +39,17 @@ public class LeadController : MonoBehaviour
         // Grab
         if (mouse.leftButton.wasPressedThisFrame)
         {
-            if (current == null)
+            if (current == null || current2 == null)
             {
                 TryStartLead();
             }
         }
-
         // Release
-        if (mouse.leftButton.wasReleasedThisFrame)
+        if (mouse.rightButton.wasPressedThisFrame)
         {
-            if (current != null)
+            if (current != null || current2 != null)
             {
-                current.StopLeading();
-                current = null;
+                TryStopLead();
             }
         }
     }
@@ -93,13 +86,64 @@ public class LeadController : MonoBehaviour
 
             // Let the animal decide whether to follow or trigger
             // its monster interaction.
-            animal.StartLeading(transform);
+            if (!animal.IsBeingLed)
+            {
+                if(current == null || (GameManager.instance.hasMultiLead && current2 == null))
+                {
+                    animal.StartLeading(transform);
+                }
+            }
 
             // Track an animal only if it actually started following.
             // Monsters trigger their attack instead of following.
+            Debug.Log("Hit");
             if (animal.IsBeingLed)
             {
-                current = animal;
+                if(current == null)
+                {
+                    current = animal;
+                }
+                else if(GameManager.instance.hasMultiLead && current2 == null)
+                {
+                    current2 = animal;
+                }
+            }
+        }
+    }
+
+    private void TryStopLead()
+    {
+        Camera cam = Camera.main;
+
+        if (cam == null)
+        {
+            return;
+        }
+
+        Ray ray = new Ray(cam.transform.position, cam.transform.forward);
+        if (Physics.Raycast(ray, out RaycastHit hit, reachDistance))
+        {
+            Leadable animal = hit.collider.GetComponentInParent<Leadable>();
+
+            // Ignore objects that cannot be interacted with
+            if (!CanInteractWith(animal))
+            {
+                return;
+            }
+
+            // Let the animal decide whether to follow or trigger
+            // its monster interaction.
+            if (animal.IsBeingLed)
+            {
+                animal.StopLeading();
+                if(current == animal)
+                {
+                    current = null;
+                }
+                if(current2 == animal)
+                {
+                    current2 = null;
+                }
             }
         }
     }

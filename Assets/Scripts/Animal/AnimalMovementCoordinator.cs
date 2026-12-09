@@ -80,7 +80,14 @@ public class AnimalMovementCoordinator : MonoBehaviour
         // resume wandering
         if (wanderingAI != null)
         {
-            wanderingAI.StartWandering();
+            if(GameManager.instance.hasStakedLead && !recovery.IsRecovered)
+            {
+                wanderingAI.SetTarget(rb.position);
+            }
+            else
+            {
+                wanderingAI.StartWandering();
+            }
         }
     }
 
