@@ -6,8 +6,8 @@ public class LeadController : MonoBehaviour
     [SerializeField] float reachDistance = 3f;
     [SerializeField] private EquipmentController equipmentController;
 
-    public Leadable current;   // the animal we're leading right now, null if none
-    public Leadable current2;
+    private Leadable current;   // the animal we're leading right now, null if none
+    private Leadable current2;
     public bool aimingAtAnimal;  // true when the crosshair is over a leadable in reach
     public bool AimingAtAnimal => aimingAtAnimal;
     public bool IsLeading => current != null || current2 != null;
@@ -96,7 +96,6 @@ public class LeadController : MonoBehaviour
 
             // Track an animal only if it actually started following.
             // Monsters trigger their attack instead of following.
-            Debug.Log("Hit");
             if (animal.IsBeingLed)
             {
                 if(current == null)
