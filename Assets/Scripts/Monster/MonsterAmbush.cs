@@ -291,6 +291,11 @@ public class MonsterAmbush : MonoBehaviour
         barn = area;
     }
 
+    public void SetLeadController(LeadController leadControl)
+    {
+        leadController = leadControl;
+    }
+
     // ---------- Visualize the safe area ----------
     /*
     private void OnDrawGizmosSelected()
