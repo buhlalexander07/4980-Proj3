@@ -18,7 +18,7 @@ public class LanternController : MonoBehaviour
     {
         if (GameManager.instance.hasLampBrightUpgrade)
         {
-            lanternLight.intensity *= 1.5f;
+            lanternLight.intensity *= 2f;
         }
     }
 

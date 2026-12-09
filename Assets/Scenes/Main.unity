@@ -186,7 +186,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31fff478702532d4b951849e10ef76a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GlobalTimer
-  default_time: 300
+  default_time: 240
   curr_time: 0
 --- !u!4 &117276375
 Transform:
@@ -862,6 +862,8 @@ MonoBehaviour:
   closeTime: 0.08
   holdTime: 0.15
   openTime: 0.3
+  autoFit: 1
+  debugLog: 1
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -2718,10 +2720,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cow (3)
       objectReference: {fileID: 0}
-    - target: {fileID: 1237178078574781831, guid: 637b9d8e13afc084bb4029a6279b7d5f, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 1900666672653139773, guid: 637b9d8e13afc084bb4029a6279b7d5f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4.0008984
@@ -2770,10 +2768,6 @@ PrefabInstance:
       propertyPath: herdCenter
       value: 
       objectReference: {fileID: 956962242}
-    - target: {fileID: 5644082030863236413, guid: 637b9d8e13afc084bb4029a6279b7d5f, type: 3}
-      propertyPath: isMonster
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2848,6 +2842,71 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e050d6e6d4b6df644bb5715cd1a67307, type: 3}
+--- !u!1001 &820247632
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1101119764956550223, guid: 96a7c88ad48204eed941308b6d58f8b4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -18.28
+      objectReference: {fileID: 0}
+    - target: {fileID: 1101119764956550223, guid: 96a7c88ad48204eed941308b6d58f8b4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 1101119764956550223, guid: 96a7c88ad48204eed941308b6d58f8b4, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 3.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1101119764956550223, guid: 96a7c88ad48204eed941308b6d58f8b4, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1101119764956550223, guid: 96a7c88ad48204eed941308b6d58f8b4, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1101119764956550223, guid: 96a7c88ad48204eed941308b6d58f8b4, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1101119764956550223, guid: 96a7c88ad48204eed941308b6d58f8b4, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1101119764956550223, guid: 96a7c88ad48204eed941308b6d58f8b4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1101119764956550223, guid: 96a7c88ad48204eed941308b6d58f8b4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1101119764956550223, guid: 96a7c88ad48204eed941308b6d58f8b4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4232335603075772563, guid: 96a7c88ad48204eed941308b6d58f8b4, type: 3}
+      propertyPath: m_Name
+      value: BarnHay
+      objectReference: {fileID: 0}
+    - target: {fileID: 6991008157371550564, guid: 96a7c88ad48204eed941308b6d58f8b4, type: 3}
+      propertyPath: drainRate
+      value: 0.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 6991008157371550564, guid: 96a7c88ad48204eed941308b6d58f8b4, type: 3}
+      propertyPath: animalRecoveryTracker
+      value: 
+      objectReference: {fileID: 1948339937}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 96a7c88ad48204eed941308b6d58f8b4, type: 3}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -3789,6 +3848,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 960086632}
   m_CullTransparentMesh: 1
+--- !u!1001 &966257473
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 396111961282548983, guid: 8af241ea3c1e247ae83a02b8ca888d77, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 24.208511
+      objectReference: {fileID: 0}
+    - target: {fileID: 396111961282548983, guid: 8af241ea3c1e247ae83a02b8ca888d77, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 396111961282548983, guid: 8af241ea3c1e247ae83a02b8ca888d77, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.069746785
+      objectReference: {fileID: 0}
+    - target: {fileID: 396111961282548983, guid: 8af241ea3c1e247ae83a02b8ca888d77, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 396111961282548983, guid: 8af241ea3c1e247ae83a02b8ca888d77, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 396111961282548983, guid: 8af241ea3c1e247ae83a02b8ca888d77, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 396111961282548983, guid: 8af241ea3c1e247ae83a02b8ca888d77, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 396111961282548983, guid: 8af241ea3c1e247ae83a02b8ca888d77, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 396111961282548983, guid: 8af241ea3c1e247ae83a02b8ca888d77, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 396111961282548983, guid: 8af241ea3c1e247ae83a02b8ca888d77, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3194135710313852743, guid: 8af241ea3c1e247ae83a02b8ca888d77, type: 3}
+      propertyPath: m_Name
+      value: SupplyHay
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8af241ea3c1e247ae83a02b8ca888d77, type: 3}
 --- !u!1 &1015065509
 GameObject:
   m_ObjectHideFlags: 0
@@ -6412,6 +6528,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   notifier: {fileID: 117276376}
   gameOverCanvas: {fileID: 1176562714}
+  shopCanvas: {fileID: 0}
 --- !u!4 &1446641961
 Transform:
   m_ObjectHideFlags: 0
@@ -6733,10 +6850,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cow (1)
       objectReference: {fileID: 0}
-    - target: {fileID: 1237178078574781831, guid: 637b9d8e13afc084bb4029a6279b7d5f, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 1900666672653139773, guid: 637b9d8e13afc084bb4029a6279b7d5f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.17
@@ -6785,10 +6898,6 @@ PrefabInstance:
       propertyPath: herdCenter
       value: 
       objectReference: {fileID: 956962242}
-    - target: {fileID: 5644082030863236413, guid: 637b9d8e13afc084bb4029a6279b7d5f, type: 3}
-      propertyPath: isMonster
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6805,10 +6914,6 @@ PrefabInstance:
     - target: {fileID: 1237178078574781831, guid: 637b9d8e13afc084bb4029a6279b7d5f, type: 3}
       propertyPath: m_Name
       value: Cow (2)
-      objectReference: {fileID: 0}
-    - target: {fileID: 1237178078574781831, guid: 637b9d8e13afc084bb4029a6279b7d5f, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1900666672653139773, guid: 637b9d8e13afc084bb4029a6279b7d5f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6858,10 +6963,6 @@ PrefabInstance:
       propertyPath: herdCenter
       value: 
       objectReference: {fileID: 956962242}
-    - target: {fileID: 5644082030863236413, guid: 637b9d8e13afc084bb4029a6279b7d5f, type: 3}
-      propertyPath: isMonster
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6942,6 +7043,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1550515492}
   m_CullTransparentMesh: 1
+--- !u!1001 &1570247384
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1812501098705010975, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
+      propertyPath: m_Name
+      value: GameManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 8480257944767136177, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8480257944767136177, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8480257944767136177, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8480257944767136177, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8480257944767136177, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8480257944767136177, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8480257944767136177, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8480257944767136177, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8480257944767136177, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8480257944767136177, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
 --- !u!1001 &1607395684
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6953,10 +7111,6 @@ PrefabInstance:
     - target: {fileID: 1237178078574781831, guid: 637b9d8e13afc084bb4029a6279b7d5f, type: 3}
       propertyPath: m_Name
       value: Cow (4)
-      objectReference: {fileID: 0}
-    - target: {fileID: 1237178078574781831, guid: 637b9d8e13afc084bb4029a6279b7d5f, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1900666672653139773, guid: 637b9d8e13afc084bb4029a6279b7d5f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7006,10 +7160,6 @@ PrefabInstance:
       propertyPath: herdCenter
       value: 
       objectReference: {fileID: 956962242}
-    - target: {fileID: 5644082030863236413, guid: 637b9d8e13afc084bb4029a6279b7d5f, type: 3}
-      propertyPath: isMonster
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7144,10 +7294,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: TestPlayer
       objectReference: {fileID: 0}
-    - target: {fileID: 941688132964950165, guid: 5347a3121f0044b4996934740873557a, type: 3}
-      propertyPath: m_TagString
-      value: Player
-      objectReference: {fileID: 0}
     - target: {fileID: 2198542825741475377, guid: 5347a3121f0044b4996934740873557a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.2
@@ -7193,26 +7339,13 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 117276374}
     - target: {fileID: 4738772162149546301, guid: 5347a3121f0044b4996934740873557a, type: 3}
-      propertyPath: pixelFont
-      value: 
-      objectReference: {fileID: 11400000, guid: 2c9c2e265f210d548950d3ec01b8a80c, type: 2}
-    - target: {fileID: 4738772162149546301, guid: 5347a3121f0044b4996934740873557a, type: 3}
       propertyPath: animalRecoveryTracker
       value: 
       objectReference: {fileID: 1948339937}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 941688132964950165, guid: 5347a3121f0044b4996934740873557a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1826170574}
-    - targetCorrespondingSourceObject: {fileID: 941688132964950165, guid: 5347a3121f0044b4996934740873557a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1826170575}
-    - targetCorrespondingSourceObject: {fileID: 941688132964950165, guid: 5347a3121f0044b4996934740873557a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1826170576}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5347a3121f0044b4996934740873557a, type: 3}
 --- !u!1001 &1687832278
 PrefabInstance:
@@ -7863,44 +7996,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 941688132964950165, guid: 5347a3121f0044b4996934740873557a, type: 3}
   m_PrefabInstance: {fileID: 1682308754}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1826170574
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1826170572}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f928a55f775a0a7428e41f9012feb264, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InventoryController
-  startingItems: 01000000020000000300000004000000
---- !u!114 &1826170575
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1826170572}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b4c87d64947328e48b7e03f10dc15102, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PitchforkController
-  pokeDistance: 3
---- !u!114 &1826170576
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1826170572}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7146cb7fd7756f841bc6c3d1d85f1247, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunController
 --- !u!4 &1845342781 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1900666672653139773, guid: 637b9d8e13afc084bb4029a6279b7d5f, type: 3}
@@ -10472,10 +10567,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cow
       objectReference: {fileID: 0}
-    - target: {fileID: 1237178078574781831, guid: 637b9d8e13afc084bb4029a6279b7d5f, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 1900666672653139773, guid: 637b9d8e13afc084bb4029a6279b7d5f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2.14
@@ -10524,10 +10615,6 @@ PrefabInstance:
       propertyPath: herdCenter
       value: 
       objectReference: {fileID: 956962242}
-    - target: {fileID: 5644082030863236413, guid: 637b9d8e13afc084bb4029a6279b7d5f, type: 3}
-      propertyPath: isMonster
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11110,42 +11197,10 @@ PrefabInstance:
       propertyPath: herdCenter
       value: 
       objectReference: {fileID: 956962242}
-    - target: {fileID: 924009131044257105, guid: 44515eda8ad79674d8859e4b4315e48c, type: 3}
-      propertyPath: isMonster
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2333452295243799449, guid: 44515eda8ad79674d8859e4b4315e48c, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 2591719982296210926, guid: 44515eda8ad79674d8859e4b4315e48c, type: 3}
       propertyPath: player
       value: 
       objectReference: {fileID: 1826170572}
-    - target: {fileID: 3204591741811694188, guid: 44515eda8ad79674d8859e4b4315e48c, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3822195773578192707, guid: 44515eda8ad79674d8859e4b4315e48c, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4423320559330276995, guid: 44515eda8ad79674d8859e4b4315e48c, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4582429856076975187, guid: 44515eda8ad79674d8859e4b4315e48c, type: 3}
-      propertyPath: m_IsKinematic
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709011120413690398, guid: 44515eda8ad79674d8859e4b4315e48c, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5223322441663182349, guid: 44515eda8ad79674d8859e4b4315e48c, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 5990972565034384791, guid: 44515eda8ad79674d8859e4b4315e48c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 6.331
@@ -11189,14 +11244,6 @@ PrefabInstance:
     - target: {fileID: 6372564210971076397, guid: 44515eda8ad79674d8859e4b4315e48c, type: 3}
       propertyPath: m_Name
       value: Monster cow
-      objectReference: {fileID: 0}
-    - target: {fileID: 6855304637055199256, guid: 44515eda8ad79674d8859e4b4315e48c, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7696654294471229359, guid: 44515eda8ad79674d8859e4b4315e48c, type: 3}
-      propertyPath: m_Direction
-      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -11554,3 +11601,6 @@ SceneRoots:
   - {fileID: 2087688699}
   - {fileID: 1885031566}
   - {fileID: 942589971}
+  - {fileID: 820247632}
+  - {fileID: 966257473}
+  - {fileID: 1570247384}

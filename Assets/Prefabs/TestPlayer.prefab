@@ -22,6 +22,7 @@ GameObject:
   - component: {fileID: 305786654417636736}
   - component: {fileID: 5736385805662412045}
   - component: {fileID: 1669694851395510198}
+  - component: {fileID: 7995875083509734415}
   m_Layer: 0
   m_Name: TestPlayer
   m_TagString: Player
@@ -309,6 +310,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7146cb7fd7756f841bc6c3d1d85f1247, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunController
+--- !u!114 &7995875083509734415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 941688132964950165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f0b4321a9d2841f0a7bd7283a3e9ef2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HayController
+  reachDistance: 3
+  hasHay: 0
+  lookingAtBarn: {fileID: 0}
+  lookingAtSupply: {fileID: 0}
 --- !u!1 &4027703812853398156
 GameObject:
   m_ObjectHideFlags: 0
