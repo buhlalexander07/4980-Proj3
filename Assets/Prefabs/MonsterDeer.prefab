@@ -996,6 +996,7 @@ GameObject:
   - component: {fileID: 4196034975416502879}
   - component: {fileID: 7972282704287108831}
   - component: {fileID: 1018283439267977933}
+  - component: {fileID: 8218983517971535430}
   m_Layer: 0
   m_Name: MonsterDeer
   m_TagString: Untagged
@@ -1082,10 +1083,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0707362257dbffa439a6b9a7cb76a238, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeerImitation
-  trackedEntity: {fileID: 0}
+  trackedObject: {fileID: 0}
   wanderRadius: 30
   wanderChance: 0.01
   wanderRadiusShrinkRate: 5
+  activeRadius: 0
 --- !u!195 &7972282704287108831
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1127,8 +1129,21 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 2.68
+  m_Radius: 4.98
   m_Center: {x: 0, y: 1.63, z: 0}
+--- !u!114 &8218983517971535430
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6524112207790877477}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96a231b0a2410a94fb4e61082257f438, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MonsterTransform
+  animalName: Deer
 --- !u!1 &6685122453664167240
 GameObject:
   m_ObjectHideFlags: 0

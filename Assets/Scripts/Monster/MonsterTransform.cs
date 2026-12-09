@@ -1,7 +1,13 @@
+using System;
 using UnityEngine;
 
-public abstract class MonsterTransform : MonoBehaviour
+// Attach to any prefab for animal imitations and fill out animal name field. Name is case sensitive.
+public class MonsterTransform : MonoBehaviour
 {
-    // private GameObject animal_form;
-    // public abstract GameObject GetAnimalForm();
+    [SerializeField] string animalName;
+
+    public string GetAnimalName()
+    {
+        return animalName;
+    }
 }

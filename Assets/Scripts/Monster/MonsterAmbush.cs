@@ -286,6 +286,11 @@ public class MonsterAmbush : MonoBehaviour
         }
     }
 
+    public void SetBarnArea(Transform area)
+    {
+        barn = area;
+    }
+
     // ---------- Visualize the safe area ----------
     /*
     private void OnDrawGizmosSelected()

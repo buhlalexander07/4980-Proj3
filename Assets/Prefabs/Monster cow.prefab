@@ -81,6 +81,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 34bee4cad1ffbd247baac17369c6d334, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8713489102156252373}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 34bee4cad1ffbd247baac17369c6d334, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4042087330284590437}
   m_SourcePrefab: {fileID: 100100000, guid: 34bee4cad1ffbd247baac17369c6d334, type: 3}
 --- !u!1 &6372564210971076397 stripped
 GameObject:
@@ -149,8 +152,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c76bb1bf17fd2b44bf60a3bd99d9bef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WanderingAIComponent
-  herdCenter: {fileID: 0}
-  barnCenter: {fileID: 0}
+  herdCenter: {fileID: 4932365526897932294, guid: 04db613cc9d4c7645ad523746df49978, type: 3}
+  barnCenter: {fileID: 576835797030962925, guid: ea66188abb69a3b42b1f4a07ee8c1cc1, type: 3}
   wanderRadius: 3
   wanderChance: 0.1
   speedMult: 2
@@ -225,3 +228,16 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &4042087330284590437
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6372564210971076397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96a231b0a2410a94fb4e61082257f438, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MonsterTransform
+  animalName: Cow

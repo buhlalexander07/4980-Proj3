@@ -1,10 +1,8 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-public class MonsterStalking : MonsterTransform
+public class MonsterStalking : AnimalImitator
 {
-    [Header("Stalking")]
-    [SerializeField] private GameObject trackedObject;
     [Header("Barn safe zone")]
     [SerializeField] private Transform barn;
     [SerializeField] private float barnSafeRadius = 10f;
@@ -255,5 +253,10 @@ public class MonsterStalking : MonsterTransform
     public void StopFollowing()
     {
         following = false;
+    }
+
+    public void SetBarnArea(Transform area)
+    {
+        barn = area;
     }
 }

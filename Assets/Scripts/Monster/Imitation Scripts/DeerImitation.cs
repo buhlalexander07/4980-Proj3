@@ -1,9 +1,9 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-public class DeerImitation : MonsterTransform
+public class DeerImitation : AnimalImitator
 {
-    [SerializeField] private GameObject trackedEntity;
+    [Header("Wandering Params")]
     [SerializeField] private float wanderRadius = 10f;
     [SerializeField] private float wanderChance = 0.1f;
     [SerializeField] private float wanderRadiusShrinkRate = 5f;
@@ -32,10 +32,10 @@ public class DeerImitation : MonsterTransform
 
     void FixedUpdate()
     {   
-        if (following && (trackedEntity.transform.position - transform.position).magnitude > wanderRadius)
+        if (following && (trackedObject.transform.position - transform.position).magnitude > wanderRadius)
         {
             Vector2 randomOffset = Random.onUnitCircle * (wanderRadius / 2);
-            transform.position = trackedEntity.transform.position + new Vector3(randomOffset.x, 0, randomOffset.y);
+            transform.position = trackedObject.transform.position + new Vector3(randomOffset.x, 0, randomOffset.y);
             goalPos = transform.position;
             goalUpdated = true;
         }
@@ -43,7 +43,7 @@ public class DeerImitation : MonsterTransform
         else if (Random.Range(0f, 1f) <= wanderChance)
         {
             Vector2 randomOffset = Random.insideUnitCircle * activeRadius;
-            goalPos = trackedEntity.transform.position + new Vector3(randomOffset.x, 0, randomOffset.y);
+            goalPos = trackedObject.transform.position + new Vector3(randomOffset.x, 0, randomOffset.y);
             goalUpdated = true;
         } 
 
@@ -79,9 +79,10 @@ public class DeerImitation : MonsterTransform
             Vector2 randomOffset = Random.onUnitCircle * (wanderRadius / 2);
             activeRadius = wanderRadius;
 
-            attackBehavior.Attack();
+            // attackBehavior.Attack();
+            GetComponentInParent<MonsterController>()?.ChangeForm();
             
-            transform.position = trackedEntity.transform.position + new Vector3(randomOffset.x, 0, randomOffset.y);
+            transform.position = trackedObject.transform.position + new Vector3(randomOffset.x, 0, randomOffset.y);
             goalPos = transform.position;
             goalUpdated = true;
         }

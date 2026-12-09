@@ -59,4 +59,9 @@ public class Monster : MonoBehaviour
         yield return null;
 
     }
+
+    public void SetPlayer(GameObject playerObj)
+    {
+        player = playerObj;
+    }
 }
