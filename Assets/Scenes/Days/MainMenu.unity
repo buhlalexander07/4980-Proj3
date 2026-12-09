@@ -424,7 +424,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 400, y: 300}
+  m_SizeDelta: {x: 400, y: 420}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &312279152
 MonoBehaviour:
@@ -454,12 +454,19 @@ MonoBehaviour:
 
     LMB - Use Equipment
 
-    Shift
-    - Sprint
+    RMB
+    - Alt Use
+
+    Shift - Sprint
 
     1 - Equip Lead
 
-    2 - Equip Lantern'
+    2 - Equip Lantern
+
+    3
+    - Equip Pitchfork
+
+    4 - Equip Gun'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1825,11 +1832,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 171901774945212202, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
       propertyPath: 'sceneNames.Array.data[0]'
-      value: Main
+      value: Day1
       objectReference: {fileID: 0}
     - target: {fileID: 171901774945212202, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
       propertyPath: 'sceneNames.Array.data[1]'
-      value: Main
+      value: Day2
       objectReference: {fileID: 0}
     - target: {fileID: 1812501098705010975, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
       propertyPath: m_Name

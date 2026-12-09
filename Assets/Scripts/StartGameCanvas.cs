@@ -6,6 +6,6 @@ public class StartGameCanvas : MonoBehaviour
     public void StartGame()
     {
         Debug.Log("Starting game");
-        GameManager.instance.loadNextScene();
+        GameManager.instance.LoadNextScene();
     }
 }

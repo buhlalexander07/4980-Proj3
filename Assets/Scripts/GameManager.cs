@@ -31,7 +31,7 @@ public class GameManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    public void loadNextScene()
+    public void LoadNextScene()
     {
         SceneManager.LoadScene(sceneNames[day++]);
     }

@@ -19,6 +19,6 @@ public class GameOverCanvas : MonoBehaviour
         Cursor.visible = false;
         GameManager.instance.money += animalRecoveryTracker.RecoveredCount;
         //SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-        GameManager.instance.loadNextScene();
+        GameManager.instance.LoadNextScene();
     }
 }
