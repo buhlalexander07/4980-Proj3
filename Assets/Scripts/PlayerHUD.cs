@@ -42,6 +42,7 @@ public class PlayerHUD : MonoBehaviour
 
     void Start()
     {
+        moneyText.text = $"Money: {GameManager.instance.money}";
         // Placeholder values
         timerText.text = "--:--";
         leadPrompt.text = "";
@@ -87,8 +88,6 @@ public class PlayerHUD : MonoBehaviour
         moneyText = CreateText(hud, "moneyText", new Vector2(0f, 1f), new Vector2(90, -40), new Vector2(160, 20), 16, TextAlignmentOptions.Left);
         itemIcon = CreateImage(hud, "ItemIcon", new Vector2(1f, 0f), new Vector2(-40, 52), new Vector2(32, 32));
         itemNameText = CreateText(hud, "ItemNameText", new Vector2(1f, 0f), new Vector2(-40, 20), new Vector2(120, 20), 16, TextAlignmentOptions.Center);
-
-        moneyText.text = $"Money: {GameManager.instance.money}";
     }
 
     // Makes a UI image (used for the crosshair and item icon)

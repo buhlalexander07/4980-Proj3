@@ -55,3 +55,9 @@ License Agreement: None
 Made By: PolyOne Studio\
 https://assetstore.unity.com/packages/3d/props/free-pack-hay-bale-305506 \
 License Agreement: Standard Unity Asset Store EULA
+
+* AllSky Free - 10 Sky / Skybox Set\
+Made By: rpgwhitelock\
+https://assetstore.unity.com/packages/2d/textures-materials/sky/allsky-free-10-sky-skybox-set-146014 \
+License Agreement: Standard Unity Asset Store EULA
+
