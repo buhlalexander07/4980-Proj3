@@ -696,6 +696,7 @@ MonoBehaviour:
   fleeSpeed: 5
   fleeAngularSpeed: 360
   fleeAcceleration: 6
+  gunScareRadius: 15
 --- !u!1 &365731686
 GameObject:
   m_ObjectHideFlags: 0
@@ -6294,6 +6295,71 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 408904, guid: 4cc487e002327cb43995ca1871bd142e, type: 3}
   m_PrefabInstance: {fileID: 1328031684}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1377690041
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 171901774945212202, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
+      propertyPath: hasGunUpgrade
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 171901774945212202, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
+      propertyPath: hasPitchforkUpgrade
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1812501098705010975, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
+      propertyPath: m_Name
+      value: GameManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 8480257944767136177, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.76568
+      objectReference: {fileID: 0}
+    - target: {fileID: 8480257944767136177, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8480257944767136177, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -13.82161
+      objectReference: {fileID: 0}
+    - target: {fileID: 8480257944767136177, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8480257944767136177, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8480257944767136177, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8480257944767136177, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8480257944767136177, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8480257944767136177, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8480257944767136177, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
 --- !u!1001 &1403735524
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6498,6 +6564,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   notifier: {fileID: 117276376}
   gameOverCanvas: {fileID: 1176562714}
+  shopCanvas: {fileID: 0}
 --- !u!4 &1446641961
 Transform:
   m_ObjectHideFlags: 0
@@ -7286,19 +7353,14 @@ PrefabInstance:
       propertyPath: animalRecoveryTracker
       value: 
       objectReference: {fileID: 1948339937}
+    - target: {fileID: 5736385805662412045, guid: 5347a3121f0044b4996934740873557a, type: 3}
+      propertyPath: pokeDistance
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 941688132964950165, guid: 5347a3121f0044b4996934740873557a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1826170574}
-    - targetCorrespondingSourceObject: {fileID: 941688132964950165, guid: 5347a3121f0044b4996934740873557a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1826170575}
-    - targetCorrespondingSourceObject: {fileID: 941688132964950165, guid: 5347a3121f0044b4996934740873557a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1826170576}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5347a3121f0044b4996934740873557a, type: 3}
 --- !u!1001 &1687832278
 PrefabInstance:
@@ -7949,44 +8011,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 941688132964950165, guid: 5347a3121f0044b4996934740873557a, type: 3}
   m_PrefabInstance: {fileID: 1682308754}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1826170574
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1826170572}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f928a55f775a0a7428e41f9012feb264, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InventoryController
-  startingItems: 01000000020000000300000004000000
---- !u!114 &1826170575
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1826170572}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b4c87d64947328e48b7e03f10dc15102, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PitchforkController
-  pokeDistance: 3
---- !u!114 &1826170576
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1826170572}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7146cb7fd7756f841bc6c3d1d85f1247, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunController
 --- !u!114 &1826170577 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3194256776487060089, guid: 5347a3121f0044b4996934740873557a, type: 3}
@@ -11651,3 +11675,4 @@ SceneRoots:
   - {fileID: 2087688699}
   - {fileID: 1885031566}
   - {fileID: 942589971}
+  - {fileID: 1377690041}
