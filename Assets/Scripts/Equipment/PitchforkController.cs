@@ -10,6 +10,7 @@ public class PitchforkController : MonoBehaviour
 
     private EquipmentController equipmentController;
 
+    public event Action PokePerformed;
     public event Action<Collider> PokeHit;
 
     void Awake()
@@ -41,7 +42,8 @@ public class PitchforkController : MonoBehaviour
 
     /// <summary>
     /// Attempts to poke an object in front of the player
-    /// and notifies interested systems if an object is hit.
+    /// and notifies interested systems when a poke is performed
+    /// or an object is hit.
     /// </summary>
     private void TryPoke()
     {
@@ -51,6 +53,9 @@ public class PitchforkController : MonoBehaviour
         {
             return;
         }
+
+        // Notify presentation systems even if the poke misses.
+        PokePerformed?.Invoke();
 
         Ray ray = new Ray(cam.transform.position, cam.transform.forward);
 
