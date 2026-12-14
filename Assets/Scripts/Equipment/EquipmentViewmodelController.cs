@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Controls which first-person equipmenmt model is visible
+// Controls which first-person equipment model is visible
 // based on the player's currently equipped item.
 public class EquipmentViewmodelController : MonoBehaviour
 {
@@ -33,7 +33,7 @@ public class EquipmentViewmodelController : MonoBehaviour
     /// Displays the viewmodel corresponding to the equipped item
     /// and hides all other equipment viewmodels.
     /// </summary>
-    /// <param name="item"> The currently equippied item. </param>
+    /// <param name="item"> The currently equipped item. </param>
     private void UpdateViewmodel(EquipmentType item)
     {
         leadViewmodel.SetActive(item == EquipmentType.Lead);

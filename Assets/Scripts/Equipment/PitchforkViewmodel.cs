@@ -4,7 +4,7 @@ using UnityEngine;
 // Animates the first-person pitchfork when the player pokes.
 public class PitchforkViewmodel : MonoBehaviour
 {
-    [SerializeField] private Vector3 thrustOffset = new Vector3(-0.12f, 0.08f, 0.35f);
+    [SerializeField] private Vector3 thrustOffset = new Vector3(-0.12f, 0.08f, 0.70f);
 
     [SerializeField] private float thrustDuration = 0.10f;
     [SerializeField] private float recoveryDuration = 0.20f;
@@ -30,7 +30,7 @@ public class PitchforkViewmodel : MonoBehaviour
     {
         pitchforkController.PokePerformed -= PlayThrust;
 
-        // Reset the animation when swithching equipment.
+        // Reset the animation when switching equipment.
         StopAllCoroutines();
         transform.localPosition = restingPosition;
     }

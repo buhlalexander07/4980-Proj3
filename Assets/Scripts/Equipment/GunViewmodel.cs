@@ -1,5 +1,4 @@
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
 
 // Animates the first-person gun when the player fires.
@@ -42,7 +41,7 @@ public class GunViewmodel : MonoBehaviour
     /// <summary>
     /// Starts the recoil animation when the gun fires.
     /// </summary>
-    /// <param name="shotOrigin"></param>
+    /// <param name="shotOrigin"> The gunshot's world position, unused by the viewmodel.</param>
     private void PlayRecoil(Vector3 shotOrigin)
     {
         StopAllCoroutines();

@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// Hanldes pitchfork interactions and notifies
+// Handles pitchfork interactions and notifies
 // interested systems when the player pokes an object.
 public class PitchforkController : MonoBehaviour
 {
