@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 3
   m_SubtractiveShadowColor: {r: 0.01, g: 0.01, b: 0.01, a: 1}
-  m_SkyboxMaterial: {fileID: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 9af23ba5fa5364ff598888460e0e2759, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -32639,7 +32639,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1101119764956550223, guid: 96a7c88ad48204eed941308b6d58f8b4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -20.4
+      value: -30.09
       objectReference: {fileID: 0}
     - target: {fileID: 1101119764956550223, guid: 96a7c88ad48204eed941308b6d58f8b4, type: 3}
       propertyPath: m_LocalPosition.y
@@ -71928,6 +71928,10 @@ PrefabInstance:
       propertyPath: animalRecoveryTracker
       value: 
       objectReference: {fileID: 1948339937}
+    - target: {fileID: 5451583664825118999, guid: 5347a3121f0044b4996934740873557a, type: 3}
+      propertyPath: m_ClearFlags
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -74705,6 +74709,7 @@ MonoBehaviour:
   barn: {fileID: 1293898316}
   attackRadius: 1.48
   transformRadius: 2.95
+  monsterScream: {fileID: 0}
 --- !u!4 &1774077177
 Transform:
   m_ObjectHideFlags: 0
