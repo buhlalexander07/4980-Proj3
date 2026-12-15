@@ -57,7 +57,7 @@ public class MonsterStalking : AnimalImitator
         {
             if (canMove && animator)
             {
-                animator.SetBool("isWalking", true);
+                animator.SetBool("isAngry", false);
             }
             return;
         }
@@ -118,11 +118,6 @@ public class MonsterStalking : AnimalImitator
         {
             agent.destination = goalPos;
             goalUpdated = false;
-        }
-
-        if (canMove && animator)
-        {
-            animator.SetBool("isWalking", true);
         }
 
         if (counter >= wanderRadiusShrinkRate)

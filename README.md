@@ -61,3 +61,8 @@ Made By: rpgwhitelock\
 https://assetstore.unity.com/packages/2d/textures-materials/sky/allsky-free-10-sky-skybox-set-146014 \
 License Agreement: Standard Unity Asset Store EULA
 
+* Flying Monster Screech 02\
+Made by: Pixabay\
+https://pixabay.com/sound-effects/flying-monster-screech-02-461220/ \
+License Agreement: None
+

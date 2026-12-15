@@ -22,6 +22,7 @@ public class MonsterController : MonoBehaviour
     [SerializeField] private float attackRadius;
     [SerializeField] private float transformRadius;
     private GameObject transformSphere;
+    [SerializeField] AudioClip monsterScream;
 
     void Start()
     {
@@ -107,6 +108,8 @@ public class MonsterController : MonoBehaviour
         activeAnimalForm.SetActive(false);
         monsterForm.SetActive(true);
         transformed = false;
+        monster.GetComponent<Animator>().SetBool("isAngry", true);
+        monster.GetComponent<AudioSource>().PlayOneShot(monsterScream, 1.0f);
     }
 
     public void ActivateAnimalForm()
@@ -114,6 +117,7 @@ public class MonsterController : MonoBehaviour
         activeAnimalForm.SetActive(true);
         monsterForm.SetActive(false);
         transformed = true;
+        monster.GetComponent<Animator>().SetBool("isAngry", false);
     }
     public void ChangeForm()
     {

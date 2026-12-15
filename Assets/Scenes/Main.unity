@@ -4374,8 +4374,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31fff478702532d4b951849e10ef76a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GlobalTimer
-  default_time: 240
-  curr_time: 240
+  default_time: 300
+  curr_time: 0
 --- !u!4 &117276375
 Transform:
   m_ObjectHideFlags: 0
@@ -74705,6 +74705,7 @@ MonoBehaviour:
   barn: {fileID: 1293898316}
   attackRadius: 1.48
   transformRadius: 2.95
+  monsterScream: {fileID: 8300000, guid: 836b8a60afcaf3048b002bf9929fd808, type: 3}
 --- !u!4 &1774077177
 Transform:
   m_ObjectHideFlags: 0
