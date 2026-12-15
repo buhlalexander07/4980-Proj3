@@ -29,6 +29,7 @@ public class PlayerHUD : MonoBehaviour
     TextMeshProUGUI timerText;
     TextMeshProUGUI animalCountText;
     TextMeshProUGUI moneyText;
+    TextMeshProUGUI hayCountText;
     Image itemIcon;
     TextMeshProUGUI itemNameText;
     TextMeshProUGUI gunAmmoText;
@@ -59,6 +60,7 @@ public class PlayerHUD : MonoBehaviour
         
         SetEquippedItem(equipmentController.EquippedItem.ToString(), null);
         UpdateGunHUD();
+        UpdateHayHUD();
     }
 
     void Update()
@@ -67,6 +69,7 @@ public class PlayerHUD : MonoBehaviour
         UpdateLeadPrompt();
         SetTimer(timer.GetTargetTime() - timer.GetElapsedTime());
         UpdateGunHUD();
+        UpdateHayHUD();
     }
 
     void BuildHUD()
@@ -93,6 +96,7 @@ public class PlayerHUD : MonoBehaviour
         timerText = CreateText(hud, "TimerText", new Vector2(0.5f, 1f), new Vector2(0, -20), new Vector2(120, 32), 32, TextAlignmentOptions.Center);
         animalCountText = CreateText(hud, "AnimalCountText", new Vector2(0f, 1f), new Vector2(90, -18), new Vector2(160, 20), 16, TextAlignmentOptions.Left);
         moneyText = CreateText(hud, "moneyText", new Vector2(0f, 1f), new Vector2(90, -40), new Vector2(160, 20), 16, TextAlignmentOptions.Left);
+        hayCountText = CreateText(hud, "HayCountText", new Vector2(0f, 1f), new Vector2(90, -62), new Vector2(160, 20), 16, TextAlignmentOptions.Left);
         itemIcon = CreateImage(hud, "ItemIcon", new Vector2(1f, 0f), new Vector2(-40, 52), new Vector2(32, 32));
         itemNameText = CreateText(hud, "ItemNameText", new Vector2(1f, 0f), new Vector2(-40, 20), new Vector2(120, 20), 16, TextAlignmentOptions.Center);
 
@@ -198,7 +202,24 @@ public class PlayerHUD : MonoBehaviour
     }
 
     /// <summary>
-    /// Displays ammunition adn cooldown information
+    /// Displays the amount of hay currently carried by the player.
+    /// </summary>
+    private void UpdateHayHUD()
+    {
+        // Hide the counter if the player has no hay controller.
+        hayCountText.enabled = hayController != null;
+
+        if (hayController == null)
+        {
+            return;
+        }
+
+        // Display the current carried hay count.
+        hayCountText.text = $"HAY: {hayController.CarriedHay}";
+    }
+
+    /// <summary>
+    /// Displays ammunition and cooldown information
     /// while the gun is equipped.
     /// </summary>
     private void UpdateGunHUD()
