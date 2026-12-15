@@ -6,14 +6,29 @@ public class HayController : MonoBehaviour
     // Used AI to understand LeadController and see how it could be applied here
     [SerializeField] 
     private float reachDistance = 3f;
-    public bool hasHay = false;
+    private EquipmentController equipmentController;
+
+    public int CarriedHay { get; private set; }
+    public int PickupCapacity => equipmentController != null && equipmentController.EquippedItem == EquipmentType.Pitchfork ? 2 : 1;
     public BarnHay lookingAtBarn;
     public SupplyHay lookingAtSupply;
+
+    void Awake()
+    {
+        equipmentController = GetComponent<EquipmentController>();
+    }
 
     void Update()
     {
         lookingAtBarn = null;
         lookingAtSupply = null;
+
+        // Prevent hay interactions while gameplay is paused.
+        if (Time.timeScale == 0f)
+        {
+            return;
+        }
+
         var cam = Camera.main;
         if (cam != null)
         {
@@ -31,24 +46,51 @@ public class HayController : MonoBehaviour
         {
             if (CanTakeHay())
             {
-                hasHay = true;
-                lookingAtSupply.TakeHay();
+                TakeHay();
             }
             else if (CanDepositHay())
             {
-                hasHay = false;
-                lookingAtBarn.Deposit();
+                DepositHay();
             }
+        }
+    }
+
+    /// <summary>
+    /// Collects hay from the supply up to the current pickup capacity.
+    /// </summary>
+    private void TakeHay()
+    {
+        while (CanTakeHay())
+        {
+            if (!lookingAtSupply.TakeHay())
+            {
+                break;
+            }
+
+            CarriedHay++;
+        }
+    }
+
+    /// <summary>
+    /// Deposits carried hay until the barn is full
+    /// or the player runs out of hay.
+    /// </summary>
+    private void DepositHay()
+    {
+        while (CanDepositHay())
+        {
+            lookingAtBarn.Deposit();
+            CarriedHay--;
         }
     }
 
     public bool CanTakeHay()
     {
-        return !hasHay && lookingAtSupply && !lookingAtSupply.IsEmpty();
+        return CarriedHay < PickupCapacity && lookingAtSupply && !lookingAtSupply.IsEmpty();
     }
 
     public bool CanDepositHay()
     {
-        return hasHay && lookingAtBarn && ! lookingAtBarn.IsFull();
+        return CarriedHay > 0 && lookingAtBarn && !lookingAtBarn.IsFull();
     }
 }
