@@ -311,6 +311,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7146cb7fd7756f841bc6c3d1d85f1247, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunController
+  maxAmmo: 5
+  cooldownDuration: 15
 --- !u!114 &7995875083509734415
 MonoBehaviour:
   m_ObjectHideFlags: 0

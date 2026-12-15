@@ -21,6 +21,7 @@ public class PlayerHUD : MonoBehaviour
     LeadController leadController;
     EquipmentController equipmentController;
     HayController hayController;
+    GunController gunController;
 
     // HUD pieces (created in BuildHUD)
     Image crosshair;
@@ -30,12 +31,16 @@ public class PlayerHUD : MonoBehaviour
     TextMeshProUGUI moneyText;
     Image itemIcon;
     TextMeshProUGUI itemNameText;
+    TextMeshProUGUI gunAmmoText;
+    TextMeshProUGUI gunStatusText;
 
     void Awake()
     {
         leadController = GetComponent<LeadController>();
         equipmentController = GetComponent<EquipmentController>();
         hayController = GetComponent<HayController>();
+        gunController = GetComponent<GunController>();
+
         animalRecoveryTracker.ProgressChanged += SetAnimalCount;
         BuildHUD();
     }
@@ -53,6 +58,7 @@ public class PlayerHUD : MonoBehaviour
 
         
         SetEquippedItem(equipmentController.EquippedItem.ToString(), null);
+        UpdateGunHUD();
     }
 
     void Update()
@@ -60,6 +66,7 @@ public class PlayerHUD : MonoBehaviour
         UpdateCrosshair();
         UpdateLeadPrompt();
         SetTimer(timer.GetTargetTime() - timer.GetElapsedTime());
+        UpdateGunHUD();
     }
 
     void BuildHUD()
@@ -88,6 +95,10 @@ public class PlayerHUD : MonoBehaviour
         moneyText = CreateText(hud, "moneyText", new Vector2(0f, 1f), new Vector2(90, -40), new Vector2(160, 20), 16, TextAlignmentOptions.Left);
         itemIcon = CreateImage(hud, "ItemIcon", new Vector2(1f, 0f), new Vector2(-40, 52), new Vector2(32, 32));
         itemNameText = CreateText(hud, "ItemNameText", new Vector2(1f, 0f), new Vector2(-40, 20), new Vector2(120, 20), 16, TextAlignmentOptions.Center);
+
+        // Gun ammunition and cooldown indicators in the top-right corner
+        gunAmmoText = CreateText(hud, "GunAmmoText", new Vector2(1f, 1f), new Vector2(-100, -18), new Vector2(180, 20), 16, TextAlignmentOptions.Right);
+        gunStatusText = CreateText(hud, "GunStatusText", new Vector2(1f, 1f), new Vector2(-100, -40), new Vector2(180, 20), 16, TextAlignmentOptions.Right);
     }
 
     // Makes a UI image (used for the crosshair and item icon)
@@ -183,6 +194,42 @@ public class PlayerHUD : MonoBehaviour
         else
         {
             leadPrompt.text = "";
+        }
+    }
+
+    /// <summary>
+    /// Displays ammunition adn cooldown information
+    /// while the gun is equipped.
+    /// </summary>
+    private void UpdateGunHUD()
+    {
+        // Only display gun information when the gun is equipped.
+        bool showGunHUD = gunController != null && equipmentController.EquippedItem == EquipmentType.Gun;
+
+        gunAmmoText.enabled = showGunHUD;
+        gunStatusText.enabled = showGunHUD;
+
+        if (!showGunHUD)
+        {
+            return;
+        }
+
+        // Display the current ammunition count.
+        gunAmmoText.text = $"AMMO {gunController.CurrentAmmo}/{gunController.MaxAmmo}";
+
+        // Prioritize empty ammunition over cooldown.
+        if (gunController.CurrentAmmo <= 0)
+        {
+            gunStatusText.text = "OUT OF AMMO";
+        }
+        else if (gunController.CooldownRemaining > 0f)
+        {
+            int seconds = Mathf.CeilToInt(gunController.CooldownRemaining);
+            gunStatusText.text = $"COOLDOWN: {seconds}s";
+        }
+        else
+        {
+            gunStatusText.text = "READY";
         }
     }
 
