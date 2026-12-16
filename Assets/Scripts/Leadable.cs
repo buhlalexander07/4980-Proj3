@@ -17,6 +17,9 @@ public class Leadable : MonoBehaviour
     // Lets other components check whether this animal is currently being led
     public bool IsBeingLed => leader != null;
 
+    // Lets visual systems access the transform of the current leader.
+    public Transform Leader => leader;
+
     // Recovery is optional because monsters and other interactable objects
     // may use Leadable without being recoverable.
     private AnimalRecovery recovery;
