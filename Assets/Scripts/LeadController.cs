@@ -5,6 +5,7 @@ public class LeadController : MonoBehaviour
 {
     [SerializeField] float reachDistance = 3f;
     [SerializeField] private EquipmentController equipmentController;
+    [SerializeField] private float maxLeadRange = 6f;
 
     private Leadable current;   // the animal we're leading right now, null if none
     private Leadable current2;
@@ -51,6 +52,16 @@ public class LeadController : MonoBehaviour
             {
                 TryStopLead();
             }
+        }
+
+        // Drop lead if too far away from player
+        if (current != null && (transform.position - current.transform.position).magnitude >= maxLeadRange)
+        {
+            ForceReleaseAnimal1();
+        }
+        if (current2 != null && (transform.position - current2.transform.position).magnitude >= maxLeadRange)
+        {
+            ForceReleaseAnimal2();
         }
     }
 
@@ -149,7 +160,7 @@ public class LeadController : MonoBehaviour
 
     // Force-releases the animal being led (used when the monster knocks the
     // player out).
-    public Leadable ForceRelease()
+    public Leadable ForceReleaseAnimal1()
     {
         if (current == null)
         {
@@ -157,6 +168,18 @@ public class LeadController : MonoBehaviour
         }
         Leadable released = current;
         current = null;
+        released.StopLeading();
+        return released;
+    }
+
+    public Leadable ForceReleaseAnimal2()
+    {
+        if (current2 == null)
+        {
+            return null;
+        }
+        Leadable released = current2;
+        current2 = null;
         released.StopLeading();
         return released;
     }

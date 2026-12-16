@@ -143,6 +143,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   animalRecoveryTracker: {fileID: 0}
-  maxHay: 2
-  drainRate: 0.01
+  maxHay: 10
+  drainRate: 0.005
   amountHay: 0.5

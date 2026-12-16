@@ -106,6 +106,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LeadController
   reachDistance: 3
   equipmentController: {fileID: 6193203091183967942}
+  maxLeadRange: 10
   aimingAtAnimal: 0
 --- !u!208 &9215616458496978984
 NavMeshObstacle:
@@ -326,7 +327,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HayController
   reachDistance: 3
-  hasHay: 0
   lookingAtBarn: {fileID: 0}
   lookingAtSupply: {fileID: 0}
 --- !u!114 &8142245520943320452

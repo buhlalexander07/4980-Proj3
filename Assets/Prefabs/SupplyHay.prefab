@@ -104,7 +104,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: def67c63035a643a8b31826bc0b48a5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  amountHay: 5
+  amountHay: 50
 --- !u!65 &1686665842156216627
 BoxCollider:
   m_ObjectHideFlags: 0

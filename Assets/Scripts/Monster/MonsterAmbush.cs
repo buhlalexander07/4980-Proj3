@@ -203,7 +203,14 @@ public class MonsterAmbush : MonoBehaviour
         // Release the animal (clears LeadController's current so IsLeading
         // does not stay stuck true) and throw it back out into the field.
         // Losing the animal is the real cost of getting caught.
-        Leadable lost = leadController.ForceRelease();
+        Leadable lost = leadController.ForceReleaseAnimal1();
+        if (lost != null)
+        {
+            Vector2 offset = Random.onUnitCircle * animalRelocateDistance;
+            lost.transform.position += new Vector3(offset.x, 0f, offset.y);
+        }
+
+        lost = leadController.ForceReleaseAnimal2();
         if (lost != null)
         {
             Vector2 offset = Random.onUnitCircle * animalRelocateDistance;

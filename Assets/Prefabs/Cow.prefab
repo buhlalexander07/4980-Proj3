@@ -159,7 +159,7 @@ MonoBehaviour:
   barnCenter: {fileID: 0}
   wanderRadius: 7.5
   wanderChance: 0.005
-  speedMult: 2
+  speedMult: 2.75
 --- !u!114 &6824430811753694080
 MonoBehaviour:
   m_ObjectHideFlags: 0
