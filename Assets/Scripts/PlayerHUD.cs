@@ -22,6 +22,7 @@ public class PlayerHUD : MonoBehaviour
     EquipmentController equipmentController;
     HayController hayController;
     GunController gunController;
+    PitchforkController pitchforkController;
 
     // HUD pieces (created in BuildHUD)
     Image crosshair;
@@ -33,7 +34,7 @@ public class PlayerHUD : MonoBehaviour
     Image itemIcon;
     TextMeshProUGUI itemNameText;
     TextMeshProUGUI gunAmmoText;
-    TextMeshProUGUI gunStatusText;
+    TextMeshProUGUI weaponStatusText;
 
     void Awake()
     {
@@ -41,6 +42,7 @@ public class PlayerHUD : MonoBehaviour
         equipmentController = GetComponent<EquipmentController>();
         hayController = GetComponent<HayController>();
         gunController = GetComponent<GunController>();
+        pitchforkController = GetComponent<PitchforkController>();
 
         animalRecoveryTracker.ProgressChanged += SetAnimalCount;
         BuildHUD();
@@ -59,7 +61,7 @@ public class PlayerHUD : MonoBehaviour
 
         
         SetEquippedItem(equipmentController.EquippedItem.ToString(), null);
-        UpdateGunHUD();
+        UpdateWeaponHUD();
         UpdateHayHUD();
     }
 
@@ -68,7 +70,7 @@ public class PlayerHUD : MonoBehaviour
         UpdateCrosshair();
         UpdateLeadPrompt();
         SetTimer(timer.GetTargetTime() - timer.GetElapsedTime());
-        UpdateGunHUD();
+        UpdateWeaponHUD();
         UpdateHayHUD();
     }
 
@@ -100,9 +102,9 @@ public class PlayerHUD : MonoBehaviour
         itemIcon = CreateImage(hud, "ItemIcon", new Vector2(1f, 0f), new Vector2(-40, 52), new Vector2(32, 32));
         itemNameText = CreateText(hud, "ItemNameText", new Vector2(1f, 0f), new Vector2(-40, 20), new Vector2(120, 20), 16, TextAlignmentOptions.Center);
 
-        // Gun ammunition and cooldown indicators in the top-right corner
+        // Gun ammunition and shared weapon status indicators in the top-right corner
         gunAmmoText = CreateText(hud, "GunAmmoText", new Vector2(1f, 1f), new Vector2(-100, -18), new Vector2(180, 20), 16, TextAlignmentOptions.Right);
-        gunStatusText = CreateText(hud, "GunStatusText", new Vector2(1f, 1f), new Vector2(-100, -40), new Vector2(180, 20), 16, TextAlignmentOptions.Right);
+        weaponStatusText = CreateText(hud, "WeaponStatusText", new Vector2(1f, 1f), new Vector2(-100, -40), new Vector2(180, 20), 16, TextAlignmentOptions.Right);
     }
 
     // Makes a UI image (used for the crosshair and item icon)
@@ -219,38 +221,48 @@ public class PlayerHUD : MonoBehaviour
     }
 
     /// <summary>
-    /// Displays ammunition and cooldown information
-    /// while the gun is equipped.
+    /// Displays ammunition for the gun and cooldown information
+    /// for the currently equipped weapon.
     /// </summary>
-    private void UpdateGunHUD()
+    private void UpdateWeaponHUD()
     {
-        // Only display gun information when the gun is equipped.
+        // Determine which weapon information should be displayed.
         bool showGunHUD = gunController != null && equipmentController.EquippedItem == EquipmentType.Gun;
+        bool showPitchforkHUD = pitchforkController != null && equipmentController.EquippedItem == EquipmentType.Pitchfork;
 
+        // Only the gun uses ammunition, but both weapons have a cooldown.
         gunAmmoText.enabled = showGunHUD;
-        gunStatusText.enabled = showGunHUD;
+        weaponStatusText.enabled = showGunHUD || showPitchforkHUD;
 
-        if (!showGunHUD)
+        if (!showGunHUD && !showPitchforkHUD)
         {
             return;
         }
 
-        // Display the current ammunition count.
-        gunAmmoText.text = $"AMMO {gunController.CurrentAmmo}/{gunController.MaxAmmo}";
+        // Display gun ammunition and prioritize empty ammunition over cooldown.
+        if (showGunHUD)
+        {
+            gunAmmoText.text = $"AMMO {gunController.CurrentAmmo}/{gunController.MaxAmmo}";
 
-        // Prioritize empty ammunition over cooldown.
-        if (gunController.CurrentAmmo <= 0)
-        {
-            gunStatusText.text = "OUT OF AMMO";
+            if (gunController.CurrentAmmo <= 0)
+            {
+                weaponStatusText.text = "OUT OF AMMO";
+                return;
+            }
         }
-        else if (gunController.CooldownRemaining > 0f)
+
+        // Get the remaining cooldown of the currently equipped weapon.
+        float cooldownRemaining = showGunHUD ? gunController.CooldownRemaining : pitchforkController.CooldownRemaining;
+
+        // Display whether the weapon is on cooldown or ready to use.
+        if (cooldownRemaining > 0f)
         {
-            int seconds = Mathf.CeilToInt(gunController.CooldownRemaining);
-            gunStatusText.text = $"COOLDOWN: {seconds}s";
+            int seconds = Mathf.CeilToInt(cooldownRemaining);
+            weaponStatusText.text = $"COOLDOWN: {seconds}s";
         }
         else
         {
-            gunStatusText.text = "READY";
+            weaponStatusText.text = "READY";
         }
     }
 
