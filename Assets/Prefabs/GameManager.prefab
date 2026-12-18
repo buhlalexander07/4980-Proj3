@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8480257944767136177}
   - component: {fileID: 171901774945212202}
+  - component: {fileID: 8053001383741344789}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -56,3 +57,17 @@ MonoBehaviour:
   - Day2
   - Day3
   - Day4
+--- !u!114 &8053001383741344789
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1812501098705010975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 215baec19db96ec43a155b6faedfc532, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlaytestDebugControler
+  enableDebugControls: 1
+  skipMoney: 100
