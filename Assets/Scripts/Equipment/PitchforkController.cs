@@ -2,13 +2,18 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// Handles pitchfork interactions and notifies
-// interested systems when the player pokes an object.
+// Handles pitchfork interactions, cooldown,
+// and notifications to interested systems.
 public class PitchforkController : MonoBehaviour
 {
+    [Header("Pitchfork Balance")]
     [SerializeField] private float pokeDistance = 3f;
+    [SerializeField, Min(0f)] private float cooldownDuration = 6f;
 
     private EquipmentController equipmentController;
+    private float nextPokeTime;
+
+    public float CooldownRemaining => Mathf.Max(0f, nextPokeTime - Time.time);
 
     public event Action PokePerformed;
     public event Action<Collider> PokeHit;
@@ -20,6 +25,12 @@ public class PitchforkController : MonoBehaviour
 
     void Update()
     {
+        // Prevent poking while gameplay is paused.
+        if (Time.timeScale == 0f)
+        {
+            return;
+        }
+
         // Only allow poking while the Pitchfork is equipped.
         if (equipmentController.EquippedItem != EquipmentType.Pitchfork)
         {
@@ -42,17 +53,26 @@ public class PitchforkController : MonoBehaviour
 
     /// <summary>
     /// Attempts to poke an object in front of the player
-    /// and notifies interested systems when a poke is performed
-    /// or an object is hit.
+    /// if the cooldown has finished, and notifies interested systems
+    /// when a poke is performed or an object is hit.
     /// </summary>
     private void TryPoke()
     {
+        // Reject pokes while the pitchfork is on cooldown.
+        if (Time.time < nextPokeTime)
+        {
+            return;
+        }
+
         Camera cam = Camera.main;
 
         if (cam == null)
         {
             return;
         }
+
+        // Determine when the next poke is allowed.
+        nextPokeTime = Time.time + cooldownDuration;
 
         // Notify presentation systems even if the poke misses.
         PokePerformed?.Invoke();
