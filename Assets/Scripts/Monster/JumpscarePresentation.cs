@@ -10,12 +10,21 @@ public class JumpscarePresentation : MonoBehaviour
     [SerializeField] private Animator jumpscareAnimator;
     [SerializeField, Min(0.01f)] private float duration = 0.7f;
     [SerializeField, Min(0f)] private float impactDelay = 0.3f;
+    [SerializeField, Min(0f)] private float anticipationDuration = 0.55f;
+    [SerializeField, Range(0f, 1f)] private float anticipationSpeed = 0.35f;
 
     [Header("Camera Knockdown")]
     [SerializeField, Min(0f)] private float knockdownDistance = 0.85f;
     [SerializeField] private float knockdownPitch = -35f;
     [SerializeField, Min(0.01f)] private float fallDuration = 0.22f;
     [SerializeField, Min(0.01f)] private float recoveryDuration = 0.45f;
+
+    [Header("Jumpscare Audio")]
+    [SerializeField] private AudioSource jumpscareAudioSource;
+    [SerializeField] private AudioClip stingerClip;
+    [SerializeField] private AudioClip impactClip;
+    [SerializeField, Range(0f, 1f)] private float stingerVolume = 0.7f;
+    [SerializeField, Range(0f, 1f)] private float impactVolume = 0.8f;
 
     [Header("Gameplay Visuals")]
     [SerializeField] private GameObject equipmentViewmodels;
@@ -110,8 +119,24 @@ public class JumpscarePresentation : MonoBehaviour
         HideGameplayVisuals();
         ShowMonster();
 
-        // Let the monster reach its striking pose.
-        yield return new WaitForSecondsRealtime(impactDelay);
+        // Startle the player as the monster appears.
+        jumpscareAudioSource.PlayOneShot(stingerClip, stingerVolume);
+
+        // Build anticipation by slowing the monster's initial windup.
+        jumpscareAnimator.speed = anticipationSpeed;
+
+        yield return new WaitForSecondsRealtime(anticipationDuration);
+
+        // Resume full animation speed for a fast, powerful strike.
+        jumpscareAnimator.speed = 1f;
+
+        // Account for animation progress during the anticipation phase.
+        float remainingImpactDelay = Mathf.Max(0f, impactDelay - anticipationDuration * anticipationSpeed);
+
+        yield return new WaitForSecondsRealtime(remainingImpactDelay);
+
+        // Emphasize the strike before the camera falls.
+        jumpscareAudioSource.PlayOneShot(impactClip, impactVolume);
 
         // Lower and tilt the camera to simulate being knocked down.
         Vector3 fallenPosition = originalCameraPosition + Vector3.down * knockdownDistance;
@@ -130,6 +155,9 @@ public class JumpscarePresentation : MonoBehaviour
         yield return new WaitUntil(() => knockout.IsFullyClosed);
 
         HideMonster();
+
+        // Silence the jumpscare audio once the player loses consciousness.
+        jumpscareAudioSource.Stop();
 
         // Remain unconscious without consuming gameplay time.
         yield return new WaitForSecondsRealtime(blackoutHold);
@@ -242,6 +270,7 @@ public class JumpscarePresentation : MonoBehaviour
     private void ShowMonster()
     {
         jumpscareAnimator.gameObject.SetActive(true);
+        jumpscareAnimator.speed = 1f;
         jumpscareAnimator.Play("Jumpscare", 0, 0f);
     }
 
@@ -287,6 +316,11 @@ public class JumpscarePresentation : MonoBehaviour
     // Clean up if the presentation is disabled during playback.
     void OnDisable()
     {
+        if (jumpscareAudioSource != null)
+        {
+            jumpscareAudioSource.Stop();
+        }
+
         if (playback != null)
         {
             StopCoroutine(playback);
