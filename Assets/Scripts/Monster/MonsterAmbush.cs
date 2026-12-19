@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -39,12 +38,13 @@ public class MonsterAmbush : MonoBehaviour
     [SerializeField] private float cooldownDuration = 18f; // quiet time after a hit or escape
     [SerializeField] private float barnSafeRadius = 10f;   // no ambush this close to the barn
     [SerializeField] private float animalRelocateDistance = 20f; // where the lost animal reappears
-    [SerializeField] private float knockoutHold = 3f;      // eyelids stay shut this long (attack knockback is ~2.5s)
+    [SerializeField] private float knockoutHold = 3f;      // seconds the player remains unconscious
+
+    public float KnockoutHold => knockoutHold;
 
     private Phase phase = Phase.Idle;
     private MonsterStalking stalking;
     private NavMeshAgent agent;
-    private Knockout knockout;
     private MonsterWeaponReaction weaponReaction;
 
     private float phaseStart;
@@ -55,7 +55,6 @@ public class MonsterAmbush : MonoBehaviour
     {
         stalking = GetComponent<MonsterStalking>();
         agent = GetComponent<NavMeshAgent>();
-        knockout = FindFirstObjectByType<Knockout>(FindObjectsInactive.Include);
         weaponReaction = GetComponent<MonsterWeaponReaction>();
         baseAgentSpeed = agent.speed;
 
@@ -67,6 +66,11 @@ public class MonsterAmbush : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale == 0f)
+        {
+            return;
+        }
+
         // Fleeing takes priority over all ambush phases.
         if (weaponReaction != null && weaponReaction.IsFleeing)
         {
@@ -188,11 +192,6 @@ public class MonsterAmbush : MonoBehaviour
         bool wasHunting = phase == Phase.ClosingIn || phase == Phase.Intercepting || phase == Phase.Chasing;
         BeginCooldown();
 
-        // Any hit knocks the player out, so the screen always blacks out.
-        // This used to sit below the early return, which meant a bump from the
-        // disguised monster skipped the eyelids entirely.
-        StartCoroutine(WakeAfterDelay());
-
         // The extra punishment (losing the animal) only applies when the player
         // was leading at the time; a disguised-phase bump stays light.
         if (!wasHunting || leadController == null || !leadController.IsLeading)
@@ -276,21 +275,6 @@ public class MonsterAmbush : MonoBehaviour
     private Vector3 PlayerPos()
     {
         return stalking.TrackedEntity.position;
-    }
-
-    private IEnumerator WakeAfterDelay()
-    {
-        if (knockout != null)
-        {
-            knockout.PassOut();
-            yield return new WaitForSeconds(knockoutHold);
-            knockout.WakeUp();
-        }
-        else
-        {
-            Debug.LogWarning("MonsterAmbush: no Knockout component found in the scene - blackout skipped. " +
-                             "Check that the eyelid canvas is active and has the Knockout script.");
-        }
     }
 
     public void SetBarnArea(Transform area)

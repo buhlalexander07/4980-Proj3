@@ -24,6 +24,12 @@ public class GlobalTimer : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // Do not consume gameplay time during a paused presentation.
+        if (Time.timeScale == 0f)
+        {
+            return;
+        }
+
         //UpdateTimerDisplay();
         if (!paused)
         {

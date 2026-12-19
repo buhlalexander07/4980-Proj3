@@ -22,6 +22,10 @@ public class Knockout : MonoBehaviour
     bool knockedOut = false;
     float travel = 1f;                // how far a lid slides when opening/closing
 
+    // Allows the attack presentation to synchronize with the eyelids.
+    public bool IsFullyClosed => Mathf.Approximately(CurrentOpenness(), 0f);
+    public bool IsFullyOpen => Mathf.Approximately(CurrentOpenness(), 1f);
+
     void Awake()
     {
         if (topLid == null || bottomLid == null)
@@ -79,7 +83,7 @@ public class Knockout : MonoBehaviour
     // J to wake up. Only active while debugLog is ticked.
     void Update()
     {
-        if (!debugLog)
+        if (!debugLog || Time.timeScale == 0f)
         {
             return;
         }
@@ -141,8 +145,22 @@ public class Knockout : MonoBehaviour
         {
             return;
         }
+        StopAllCoroutines();
         knockedOut = false;
         StartCoroutine(SlideTo(1f, openTime));
+    }
+
+    // Immediately restore the eyelids if a presentation is interrupted.
+    public void ResetEyes()
+    {
+        if (!isActiveAndEnabled || topLid == null || bottomLid == null)
+        {
+            return;
+        }
+
+        StopAllCoroutines();
+        knockedOut = false;
+        SetOpen(1f);
     }
 
     // Coroutines cannot run on an inactive object, so turn it on first.
@@ -227,7 +245,7 @@ public class Knockout : MonoBehaviour
     IEnumerator BlinkCo()
     {
         yield return SlideTo(0f, closeTime);
-        yield return new WaitForSeconds(holdTime);
+        yield return new WaitForSecondsRealtime(holdTime);
         yield return SlideTo(1f, openTime);
     }
 
@@ -238,7 +256,7 @@ public class Knockout : MonoBehaviour
         float t = 0f;
         while (t < 1f)
         {
-            t += Time.deltaTime / safeTime;
+            t += Time.unscaledDeltaTime / safeTime;
             SetOpen(Mathf.Lerp(startOpen, targetOpen, Mathf.Clamp01(t)));
             yield return null;
         }

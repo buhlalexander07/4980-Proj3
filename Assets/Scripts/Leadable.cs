@@ -56,9 +56,11 @@ public class Leadable : MonoBehaviour
             }
 
             // A monster "attacks" instead of being led.
-            attacking = true;
-            gameObject.GetComponent<Monster>().Attack();
-            FindFirstObjectByType<Knockout>()?.Blink();
+            if (GetComponent<Monster>().Attack())
+            {
+                attacking = true;
+            }
+
             return;
         }
 
