@@ -74667,7 +74667,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonsterController
   monsterBehaviorsPrefab: {fileID: 8882197012458083731, guid: 0f9d22169d441d74a91279c92ca69d40, type: 3}
-  monsterFormPrefab: {fileID: 5071034651094324104, guid: 9c59a41b9b8ba574792e27fb18a71a84, type: 3}
+  monsterFormPrefab: {fileID: 1292464673387405241, guid: 25797b9318b83f6488db3bb3e4f78e69, type: 3}
   instantiationLocation: {x: 0, y: -10, z: 0}
   imitationTransformations:
   - {fileID: 4689785439803976447, guid: 4a01ee97bc0e26849a05987ea38998ab, type: 3}

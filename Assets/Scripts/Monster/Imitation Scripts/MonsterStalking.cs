@@ -144,6 +144,16 @@ public class MonsterStalking : AnimalImitator
 
         if (other.tag == "Player" && Time.time >= nextAttackAllowedTime)
         {
+            MonsterAmbush ambush = GetComponent<MonsterAmbush>();
+
+            float blackoutHold = ambush != null ? ambush.KnockoutHold : 3f;
+
+            // Apply further consequences only after a successful attack.
+            if (!attackBehavior.Attack(blackoutHold))
+            {
+                return;
+            }
+
             nextAttackAllowedTime = Time.time + attackGracePeriod;
 
             // Teleport away RELATIVE TO THE PLAYER. onUnitCircle (not
@@ -152,8 +162,6 @@ public class MonsterStalking : AnimalImitator
             Vector2 randomOffset = Random.onUnitCircle * (wanderRadius * 1.5f);
             activeRadius = wanderRadius;
 
-            attackBehavior.Attack();
-
             transform.position = KeepOutOfBarn(trackedObject.transform.position + new Vector3(randomOffset.x, 0f, randomOffset.y));
             goalPos = transform.position;
             goalUpdated = true;
@@ -161,7 +169,7 @@ public class MonsterStalking : AnimalImitator
 
             // Notify MonsterAmbush LAST so its cooldown handler can re-enable
             // following after the StopFollowing() call above.
-            GetComponent<MonsterAmbush>()?.NotifyHit();
+            ambush?.NotifyHit();
         }
     }
 

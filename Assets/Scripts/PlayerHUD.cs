@@ -25,6 +25,7 @@ public class PlayerHUD : MonoBehaviour
     PitchforkController pitchforkController;
 
     // HUD pieces (created in BuildHUD)
+    public Canvas HUDCanvas { get; private set; }
     Image crosshair;
     TextMeshProUGUI leadPrompt;
     TextMeshProUGUI timerText;
@@ -79,6 +80,8 @@ public class PlayerHUD : MonoBehaviour
         // Canvas
         GameObject canvasObject = new GameObject("HUD");
         Canvas canvas = canvasObject.AddComponent<Canvas>();
+        HUDCanvas = canvas;
+
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.pixelPerfect = true;
         canvas.sortingOrder = 0; // knockout eyelids (sort order 10) draw on top
