@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -12,6 +13,10 @@ public class LeadController : MonoBehaviour
     public bool aimingAtAnimal;  // true when the crosshair is over a leadable in reach
     public bool AimingAtAnimal => aimingAtAnimal;
     public bool IsLeading => current != null || current2 != null;
+
+    // Notify presentation systems of successful voluntary lead interactions.
+    public event Action LeadAttached;
+    public event Action LeadReleased;
 
     void Update()
     {
@@ -99,9 +104,15 @@ public class LeadController : MonoBehaviour
             // its monster interaction.
             if (!animal.IsBeingLed)
             {
-                if(current == null || (GameManager.instance.hasMultiLead && current2 == null))
+                if (current == null || (GameManager.instance.hasMultiLead && current2 == null))
                 {
                     animal.StartLeading(transform);
+
+                    // Play attachment feedback only if the animal actually starts following.
+                    if (animal.IsBeingLed)
+                    {
+                        LeadAttached?.Invoke();
+                    }
                 }
             }
 
@@ -154,6 +165,9 @@ public class LeadController : MonoBehaviour
                 {
                     current2 = null;
                 }
+
+                // Notify listeners of a successful voluntary release.
+                LeadReleased?.Invoke();
             }
         }
     }
