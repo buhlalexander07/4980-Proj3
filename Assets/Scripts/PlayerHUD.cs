@@ -170,7 +170,15 @@ public class PlayerHUD : MonoBehaviour
     {
         if (leadController.IsLeading)
         {
-            leadPrompt.text = "PRESS RIGHT CLICK TO LET GO";
+            // Remind the player to equip the lead before releasing an animal.
+            if (equipmentController.EquippedItem == EquipmentType.Lead)
+            {
+                leadPrompt.text = "RIGHT CLICK ANIMAL TO RELEASE";
+            }
+            else
+            {
+                leadPrompt.text = "EQUIP LEAD (1) TO RELEASE";
+            }
         }
         else if (leadController.AimingAtAnimal)
         {
