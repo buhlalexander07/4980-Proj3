@@ -34,6 +34,12 @@ public class Monster : MonoBehaviour
             return false;
         }
 
+        // Stop the transformation shriek if this monster has an AudioSource.
+        if (TryGetComponent<AudioSource>(out AudioSource audioSource))
+        {
+            audioSource.Stop();
+        }
+
         // Preserve the existing 30-second time penalty.
         timer.AddTime();
 
