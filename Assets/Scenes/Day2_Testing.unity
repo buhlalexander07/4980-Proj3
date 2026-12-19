@@ -9006,6 +9006,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 171901774945212202, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
+      propertyPath: hasGunUpgrade
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 171901774945212202, guid: 9854c656f1bc904459d737a1536b4737, type: 3}
       propertyPath: hasStakedLead
       value: 1
       objectReference: {fileID: 0}
@@ -9946,7 +9950,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1774077176
 MonoBehaviour:
   m_ObjectHideFlags: 0

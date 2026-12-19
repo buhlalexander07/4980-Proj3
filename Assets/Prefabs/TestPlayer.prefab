@@ -24,6 +24,8 @@ GameObject:
   - component: {fileID: 1669694851395510198}
   - component: {fileID: 7995875083509734415}
   - component: {fileID: 8142245520943320452}
+  - component: {fileID: 3551864581202732805}
+  - component: {fileID: 7674487967238959629}
   m_Layer: 0
   m_Name: TestPlayer
   m_TagString: Player
@@ -346,6 +348,127 @@ MonoBehaviour:
   lanternViewmodel: {fileID: 4370309815321826369}
   pitchforkViewmodel: {fileID: 2469455945508673659}
   gunViewmodel: {fileID: 8705729005138148611}
+--- !u!82 &3551864581202732805
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 941688132964950165}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &7674487967238959629
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 941688132964950165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb72fed0166b94c46837411c21a66c28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentAudioController
+  audioSource: {fileID: 3551864581202732805}
+  leadClip: {fileID: 8300000, guid: af9d97dbbecf2b2499df2154ad9db4bc, type: 3}
+  leadAttachVolume: 0.45
+  leadReleaseVolume: 0.25
+  lanternClip: {fileID: 8300000, guid: 71816560b3d2d5a4590d017d41f40bb7, type: 3}
+  lanternVolume: 0.3
+  pitchforkThrustClip: {fileID: 8300000, guid: a9a26884f823da7449734d1c77963a86, type: 3}
+  pitchforkImpactClip: {fileID: 8300000, guid: 6429cf68a8618f04e9a2a018cd8c2643, type: 3}
+  pitchforkThrustVolume: 0.45
+  pitchforkImpactVolume: 0.65
+  gunshotClip: {fileID: 8300000, guid: f7b4e8d33e170c34d8d533e660dee85a, type: 3}
+  gunshotVolume: 0.35
 --- !u!1 &2469455945508673659
 GameObject:
   m_ObjectHideFlags: 0
