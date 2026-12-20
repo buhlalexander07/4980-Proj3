@@ -14,6 +14,9 @@ public class PlayerController : MonoBehaviour
     [Header("Looking")]
     [SerializeField] float mouseSensitivity = 0.15f;
 
+    [Header("Pause Menu")]
+    [SerializeField] private PauseMenuController pauseMenuPrefab;
+
     // the player cannot move around if they are knocked back
     public bool isKnockedBack;
 
@@ -31,8 +34,6 @@ public class PlayerController : MonoBehaviour
     InputAction jumpAction;
     InputAction sprintAction;
 
-    private bool cursorUnlocked = false;
-
     void Start()
     {
         controller = GetComponent<CharacterController>();
@@ -45,22 +46,20 @@ public class PlayerController : MonoBehaviour
         lookAction = InputSystem.actions.FindAction("Look");
         jumpAction = InputSystem.actions.FindAction("Jump");
         sprintAction = InputSystem.actions.FindAction("Sprint");
+
+        // Create the shared pause menu for this gameplay scene.
+        if (pauseMenuPrefab != null)
+        {
+            Instantiate(pauseMenuPrefab);
+        }
     }
 
     void Update()
     {
-        // Esc lets go of the mouse so you can use the editor
-        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        // Prevent movement and camera rotation while gameplay is paused.
+        if (Time.timeScale == 0f)
         {
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-            cursorUnlocked = true;
-        }
-        else if (cursorUnlocked)
-        {
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
-            cursorUnlocked = false;
+            return;
         }
 
         Look();

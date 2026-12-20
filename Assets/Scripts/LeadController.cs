@@ -20,6 +20,11 @@ public class LeadController : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale == 0f)
+        {
+            return;
+        }
+
         var mouse = Mouse.current;
         if (mouse == null)
         {
@@ -202,6 +207,11 @@ public class LeadController : MonoBehaviour
     // White normally, green when you're aiming at an animal in reach.
     void OnGUI()
     {
+        if (Time.timeScale == 0f)
+        {
+            return;
+        }
+
         var prev = GUI.color;
         GUI.color = aimingAtAnimal ? Color.green : new Color(1f, 1f, 1f, 0.7f);
         GUI.DrawTexture(new Rect((Screen.width - size) / 2f, (Screen.height - size) / 2f, size, size), Texture2D.whiteTexture);

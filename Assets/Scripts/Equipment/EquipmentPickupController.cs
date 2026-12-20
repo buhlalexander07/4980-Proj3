@@ -15,6 +15,11 @@ public class EquipmentPickupController : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale == 0f)
+        {
+            return;
+        }
+
         // Only attempt a pickup when the player presses E.
         if (Keyboard.current == null || !Keyboard.current.eKey.wasPressedThisFrame)
         {
