@@ -24,6 +24,8 @@ public class MonsterController : MonoBehaviour
     private GameObject transformSphere;
     [SerializeField] AudioClip monsterScream;
 
+    public float RevealDistance => transformRadius;
+
     void Start()
     {
         monster = Instantiate(monsterBehaviorsPrefab, Vector3.zero, Quaternion.identity, transform);
@@ -41,21 +43,30 @@ public class MonsterController : MonoBehaviour
             Instantiate(imitation, Vector3.zero, Quaternion.identity, monster.transform).SetActive(false);
         }
         monster.GetComponent<SphereCollider>().radius = attackRadius;
-        transformSphere = new GameObject("Transformation Sphere");
-        // transformSphere.SetActive(false);
-        transformSphere.AddComponent<SphereCollider>().isTrigger = true;
-        transformSphere.GetComponent<SphereCollider>().radius = transformRadius;
-        transformSphere.AddComponent<TransformRadius>();
-        transformSphere.transform.SetParent(transform);
-        transformSphere.SetActive(false);
-        
+
+        // Monsters with an ambush controller manage their own transformations.
+        if (!monster.TryGetComponent<MonsterAmbush>(out _))
+        {
+            transformSphere = new GameObject("Transformation Sphere");
+
+            transformSphere.AddComponent<SphereCollider>().isTrigger = true;
+            transformSphere.GetComponent<SphereCollider>().radius = transformRadius;
+            transformSphere.AddComponent<TransformRadius>();
+
+            transformSphere.transform.SetParent(transform);
+            transformSphere.SetActive(false);
+        }
+
         transformed = true;
         monster.SetActive(false);
     }
 
     void Update()
     {
-        transformSphere.transform.position = monster.transform.position;
+        if (transformSphere != null)
+        {
+            transformSphere.transform.position = monster.transform.position;
+        }
     }
 
     public void SetImitationTransformation(string formName)
@@ -105,20 +116,35 @@ public class MonsterController : MonoBehaviour
 
     public void ActivateMonsterForm()
     {
+        // Do not reveal an already revealed monster.
+        if (!transformed || activeAnimalForm == null)
+        {
+            return;
+        }
+
         activeAnimalForm.SetActive(false);
         monsterForm.SetActive(true);
         transformed = false;
+
         monster.GetComponent<Animator>().SetBool("isAngry", true);
         monster.GetComponent<AudioSource>().PlayOneShot(monsterScream, 1.0f);
     }
 
     public void ActivateAnimalForm()
     {
+        // Do not disguise an already disguised monster.
+        if (transformed || activeAnimalForm == null)
+        {
+            return;
+        }
+
         activeAnimalForm.SetActive(true);
         monsterForm.SetActive(false);
         transformed = true;
+
         monster.GetComponent<Animator>().SetBool("isAngry", false);
     }
+
     public void ChangeForm()
     {
 
@@ -147,13 +173,21 @@ public class MonsterController : MonoBehaviour
     {
         monster.transform.position = Vector3.zero;
         monster.SetActive(true);
-        transformSphere.SetActive(true);
+
+        if (transformSphere != null)
+        {
+            transformSphere.SetActive(true);
+        }
     }
 
     public void DeactivateMonster()
     {
         monster.transform.position = Vector3.zero;
         monster.SetActive(false);
-        transformSphere.SetActive(false);
+
+        if (transformSphere != null)
+        {
+            transformSphere.SetActive(false);
+        }
     }
 }
