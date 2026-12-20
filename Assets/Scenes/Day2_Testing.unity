@@ -9950,7 +9950,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1774077176
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12524,6 +12524,11 @@ MonoBehaviour:
   stakedLeadListing: {fileID: 1709480831}
   noEscapePrice: 5
   noEscapeListing: {fileID: 1669699281}
+  rowSpacing: 90
+  descriptionX: 620
+  descriptionWidth: 620
+  descriptionFontSize: 22
+  detailsFontSize: 18
 --- !u!4 &1953446287
 Transform:
   m_ObjectHideFlags: 0
