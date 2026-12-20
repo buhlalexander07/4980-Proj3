@@ -9,18 +9,12 @@ public class RealDeerWandering : AnimalImitator
 
     private NavMeshAgent agent;
     private bool goalUpdated = false;
-    private bool canMove = true;
 
     private Vector3 goalPos;
-    private Animator animator;
 
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
-        if (GetComponent<Animator>())
-        {
-            animator = GetComponent<Animator>();
-        }
     }
 
     void FixedUpdate()
@@ -43,11 +37,6 @@ public class RealDeerWandering : AnimalImitator
         {
             agent.destination = goalPos;
             goalUpdated = false;
-        }
-
-        if (canMove && animator)
-        {
-            animator.SetBool("isWalking", true);
         }
     }
     public void StartMoving()

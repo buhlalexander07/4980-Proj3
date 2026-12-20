@@ -246,7 +246,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2987728200182047077
 Transform:
   m_ObjectHideFlags: 0
@@ -343,7 +343,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2511940225861095473
 Transform:
   m_ObjectHideFlags: 0
@@ -832,6 +832,7 @@ Transform:
   m_Children:
   - {fileID: 2511940225861095473}
   - {fileID: 2987728200182047077}
+  - {fileID: 9180879619813219458}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!135 &2287935720819139564
@@ -1519,3 +1520,94 @@ Transform:
   - {fileID: 2695216842812726786}
   m_Father: {fileID: 8997366460504262743}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &8710999765651454825
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 760532743170518762}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 36a1a4d02ebcc85498fb6d704964161c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 36a1a4d02ebcc85498fb6d704964161c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 36a1a4d02ebcc85498fb6d704964161c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 36a1a4d02ebcc85498fb6d704964161c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 36a1a4d02ebcc85498fb6d704964161c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 36a1a4d02ebcc85498fb6d704964161c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 36a1a4d02ebcc85498fb6d704964161c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 36a1a4d02ebcc85498fb6d704964161c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 36a1a4d02ebcc85498fb6d704964161c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 36a1a4d02ebcc85498fb6d704964161c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 36a1a4d02ebcc85498fb6d704964161c, type: 3}
+      propertyPath: m_Name
+      value: Deer_Animated
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 36a1a4d02ebcc85498fb6d704964161c, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: b67777e0591f38d42ba3be121b3cdb48, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 36a1a4d02ebcc85498fb6d704964161c, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36a1a4d02ebcc85498fb6d704964161c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6224575859378952100}
+  m_SourcePrefab: {fileID: 100100000, guid: 36a1a4d02ebcc85498fb6d704964161c, type: 3}
+--- !u!1 &8368490698162783800 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 36a1a4d02ebcc85498fb6d704964161c, type: 3}
+  m_PrefabInstance: {fileID: 8710999765651454825}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6224575859378952100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8368490698162783800}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7807176e2b1674b43a6c39174e9a9dd0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeerVisualController
+  referenceWalkSpeed: 1
+--- !u!4 &9180879619813219458 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36a1a4d02ebcc85498fb6d704964161c, type: 3}
+  m_PrefabInstance: {fileID: 8710999765651454825}
+  m_PrefabAsset: {fileID: 0}
