@@ -13,6 +13,11 @@ public class EquipmentLeadTestInput : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale == 0f)
+        {
+            return;
+        }
+
         var keyboard = Keyboard.current;
         if (keyboard == null)
         {

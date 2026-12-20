@@ -92,6 +92,7 @@ MonoBehaviour:
   jumpHeight: 1.5
   gravity: -9.81
   mouseSensitivity: 0.15
+  pauseMenuPrefab: {fileID: 8802654760458499229, guid: c01c8b90a364fd144b57a3ffec6ae626, type: 3}
   isKnockedBack: 0
   maxSpeed: Infinity
 --- !u!114 &3194256776487060089
