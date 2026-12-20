@@ -142,6 +142,12 @@ public class MonsterStalking : AnimalImitator
             return;
         }
 
+        // Do not attack the player inside the barn sanctuary.
+        if (TrackedInSanctuary())
+        {
+            return;
+        }
+
         if (other.tag == "Player" && Time.time >= nextAttackAllowedTime)
         {
             MonsterAmbush ambush = GetComponent<MonsterAmbush>();

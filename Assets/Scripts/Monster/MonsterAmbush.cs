@@ -5,8 +5,8 @@ using UnityEngine.AI;
 // Phases while leading:
 //   ClosingIn    - drift toward the player's blind spot
 //   Intercepting - race to a point ahead on the player's path to the barn
-//   Chasing      - short pursuit; the trigger collider lands the hit
-// Any phase aborts if the player drops the lead (that is the escape).
+//   Chasing      - committed pursuit; the trigger collider lands the hit
+// Dropping the lead aborts ambush preparation, but not active pursuit.
 // After a hit or an escaped chase the monster cools down before hunting again.
 // Attach to the same GameObject as MonsterStalking and Monster.
 [RequireComponent(typeof(MonsterStalking))]
@@ -33,6 +33,7 @@ public class MonsterAmbush : MonoBehaviour
     [Tooltip("Must sit between the player's leading walk speed and sprint speed.")]
     [SerializeField] private float chaseSpeed = 5f;
     [SerializeField] private float escapeDistance = 14f;   // player outran it, give up
+    [SerializeField] private float minimumChaseDuration = 5f;
 
     [Header("Resetting")]
     [SerializeField] private float cooldownDuration = 18f; // quiet time after a hit or escape
@@ -46,6 +47,7 @@ public class MonsterAmbush : MonoBehaviour
     private MonsterStalking stalking;
     private NavMeshAgent agent;
     private MonsterWeaponReaction weaponReaction;
+    private MonsterController monsterController;
 
     private float phaseStart;
     private float cooldownEnds;
@@ -56,6 +58,7 @@ public class MonsterAmbush : MonoBehaviour
         stalking = GetComponent<MonsterStalking>();
         agent = GetComponent<NavMeshAgent>();
         weaponReaction = GetComponent<MonsterWeaponReaction>();
+        monsterController = GetComponentInParent<MonsterController>();
         baseAgentSpeed = agent.speed;
 
         if (leadController == null)
@@ -74,6 +77,18 @@ public class MonsterAmbush : MonoBehaviour
         // Fleeing takes priority over all ambush phases.
         if (weaponReaction != null && weaponReaction.IsFleeing)
         {
+            return;
+        }
+
+        // A close encounter can trigger pursuit even when the player
+        // is not leading an animal.
+        if (monsterController != null &&
+            phase != Phase.Chasing &&
+            phase != Phase.Cooldown &&
+            !PlayerNearBarn() &&
+            Vector3.Distance(transform.position, PlayerPos()) <= monsterController.RevealDistance)
+        {
+            BeginChase();
             return;
         }
 
@@ -99,6 +114,13 @@ public class MonsterAmbush : MonoBehaviour
                 break;
 
             case Phase.Cooldown:
+                // The fleeing guard above prevents this from running
+                // until the weapon-induced fear has ended.
+                if (monsterController != null)
+                {
+                    monsterController.ActivateAnimalForm();
+                }
+
                 if (Time.time >= cooldownEnds)
                 {
                     phase = Phase.Idle;
@@ -161,15 +183,29 @@ public class MonsterAmbush : MonoBehaviour
 
         if (Vector3.Distance(transform.position, playerPos) <= chaseTriggerDistance)
         {
-            phase = Phase.Chasing;
-            agent.speed = chaseSpeed;
+            BeginChase();
+        }
+    }
+
+    private void BeginChase()
+    {
+        phase = Phase.Chasing;
+        phaseStart = Time.time;
+
+        stalking.StopFollowing();
+        agent.speed = chaseSpeed;
+        stalking.SetExternalGoal(PlayerPos());
+
+        if (monsterController != null)
+        {
+            monsterController.ActivateMonsterForm();
         }
     }
 
     private void UpdateChasing()
     {
-        // The barn is sanctuary: a chase that reaches its edge aborts.
-        if (PlayerNearBarn() || PlayerDroppedLead())
+        // Barn sanctuary always takes priority over pursuit.
+        if (PlayerNearBarn())
         {
             Escape();
             return;
@@ -177,12 +213,14 @@ public class MonsterAmbush : MonoBehaviour
 
         stalking.SetExternalGoal(PlayerPos());
 
-        if (Vector3.Distance(transform.position, PlayerPos()) >= escapeDistance)
+        // The monster must commit to the chase before giving up.
+        bool minimumDurationElapsed = Time.time - phaseStart >= minimumChaseDuration;
+        bool playerEscaped = Vector3.Distance(transform.position, PlayerPos()) >= escapeDistance;
+
+        if (minimumDurationElapsed && playerEscaped)
         {
             Escape();
         }
-        // The hit itself lands through MonsterStalking's trigger collider,
-        // which calls Attack() and then NotifyHit() below.
     }
 
     // Called by MonsterStalking when its trigger touches the player.
@@ -228,18 +266,30 @@ public class MonsterAmbush : MonoBehaviour
             phase == Phase.Intercepting ||
             phase == Phase.Chasing)
         {
-            BeginCooldown();
+            BeginCooldown(true);
         }
     }
 
-    private void BeginCooldown()
+    private void BeginCooldown(bool keepRevealed = false)
     {
         phase = Phase.Cooldown;
         cooldownEnds = Time.time + cooldownDuration;
+
         stalking.ClearExternalGoal();
         stalking.StartFollowing();
         stalking.ResetWanderRadius();
         agent.speed = baseAgentSpeed;
+
+        // Clear the old pursuit destination.
+        if (agent.isOnNavMesh)
+        {
+            agent.ResetPath();
+        }
+
+        if (!keepRevealed && monsterController != null)
+        {
+            monsterController.ActivateAnimalForm();
+        }
     }
 
     // Player avoided the ambush without a fight: slip away silently so the
@@ -253,8 +303,8 @@ public class MonsterAmbush : MonoBehaviour
         agent.speed = baseAgentSpeed;
     }
 
-    // Chase failed or the player dropped the lead mid-chase: vanish and
-    // cool down, same reset the attack already uses.
+    // Player escaped the chase or reached sanctuary:
+    // relocate the monster and enter cooldown.
     private void Escape()
     {
         Vector2 offset = Random.onUnitCircle * (interceptLeadDistance + 2f);
