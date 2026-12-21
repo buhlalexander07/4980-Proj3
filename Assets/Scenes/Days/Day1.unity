@@ -74675,7 +74675,7 @@ MonoBehaviour:
   playerObj: {fileID: 1826170572}
   barn: {fileID: 1293898316}
   attackRadius: 1.48
-  transformRadius: 2.95
+  transformRadius: 5
   monsterScream: {fileID: 8300000, guid: 836b8a60afcaf3048b002bf9929fd808, type: 3}
 --- !u!4 &1774077177
 Transform:

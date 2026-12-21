@@ -13,7 +13,7 @@ using UnityEngine.AI;
 [RequireComponent(typeof(NavMeshAgent))]
 public class MonsterAmbush : MonoBehaviour
 {
-    private enum Phase { Idle, ClosingIn, Intercepting, Chasing, Cooldown }
+    private enum Phase { Idle, ClosingIn, Intercepting, Revealing, Chasing, Cooldown }
 
     [Header("Scene references")]
     [Tooltip("Delivery destination. The monster will not ambush near it.")]
@@ -34,6 +34,8 @@ public class MonsterAmbush : MonoBehaviour
     [SerializeField] private float chaseSpeed = 5f;
     [SerializeField] private float escapeDistance = 14f;   // player outran it, give up
     [SerializeField] private float minimumChaseDuration = 5f;
+    [SerializeField] private float revealDuration = 0.5f;
+    [SerializeField] private float maximumChaseDuration = 10f;
 
     [Header("Resetting")]
     [SerializeField] private float cooldownDuration = 18f; // quiet time after a hit or escape
@@ -42,6 +44,9 @@ public class MonsterAmbush : MonoBehaviour
     [SerializeField] private float knockoutHold = 3f;      // seconds the player remains unconscious
 
     public float KnockoutHold => knockoutHold;
+    public bool IsCoolingDown => phase == Phase.Cooldown;
+    public bool IsRevealing => phase == Phase.Revealing;
+    public bool IsChasing => phase == Phase.Chasing;
 
     private Phase phase = Phase.Idle;
     private MonsterStalking stalking;
@@ -83,12 +88,13 @@ public class MonsterAmbush : MonoBehaviour
         // A close encounter can trigger pursuit even when the player
         // is not leading an animal.
         if (monsterController != null &&
+            phase != Phase.Revealing &&
             phase != Phase.Chasing &&
             phase != Phase.Cooldown &&
             !PlayerNearBarn() &&
             Vector3.Distance(transform.position, PlayerPos()) <= monsterController.RevealDistance)
         {
-            BeginChase();
+            BeginReveal();
             return;
         }
 
@@ -107,6 +113,10 @@ public class MonsterAmbush : MonoBehaviour
 
             case Phase.Intercepting:
                 UpdateIntercepting();
+                break;
+
+            case Phase.Revealing:
+                UpdateRevealing();
                 break;
 
             case Phase.Chasing:
@@ -143,7 +153,13 @@ public class MonsterAmbush : MonoBehaviour
 
     private void UpdateClosingIn()
     {
-        if (PlayerDroppedLead() || PlayerNearBarn())
+        if (PlayerNearBarn())
+        {
+            BeginCooldown();
+            return;
+        }
+
+        if (PlayerDroppedLead())
         {
             QuietRevert();
             return;
@@ -168,12 +184,27 @@ public class MonsterAmbush : MonoBehaviour
 
     private void UpdateIntercepting()
     {
-        if (PlayerDroppedLead() || PlayerNearBarn())
+        if (PlayerNearBarn())
+        {
+            BeginCooldown();
+            return;
+        }
+
+        if (PlayerDroppedLead())
         {
             QuietRevert();
             return;
         }
 
+        // Approach the player rather than camping their roues to the barn.
+        stalking.SetExternalGoal(PlayerPos());
+
+        if (Vector3.Distance(transform.position, PlayerPos()) <= chaseTriggerDistance)
+        {
+            BeginReveal();
+        }
+
+        /*
         // Stand on a point ahead of the player, on their line toward the
         // barn. Recomputed every frame because the player keeps moving.
         Vector3 playerPos = PlayerPos();
@@ -185,6 +216,44 @@ public class MonsterAmbush : MonoBehaviour
         {
             BeginChase();
         }
+        */
+    }
+    
+
+    /// <summary>
+    /// Reveals the monster and briefly holds its position
+    /// to give the player an opportunity to react.
+    /// </summary>
+    private void BeginReveal()
+    {
+        phase = Phase.Revealing;
+        phaseStart = Time.time;
+
+        stalking.StopFollowing();
+        stalking.HoldPosition();
+
+        if (monsterController != null)
+        {
+            monsterController.ActivateMonsterForm();
+        }
+    }
+
+    /// <summary>
+    /// Maintains the reveal until the restriction window ends
+    /// or the player reaches sanctuary.
+    /// </summary>
+    private void UpdateRevealing()
+    {
+        if (PlayerNearBarn())
+        {
+            BeginCooldown();
+            return;
+        }
+
+        if (Time.time - phaseStart >= revealDuration)
+        {
+            BeginChase();
+        }
     }
 
     private void BeginChase()
@@ -193,21 +262,18 @@ public class MonsterAmbush : MonoBehaviour
         phaseStart = Time.time;
 
         stalking.StopFollowing();
-        agent.speed = chaseSpeed;
-        stalking.SetExternalGoal(PlayerPos());
 
-        if (monsterController != null)
-        {
-            monsterController.ActivateMonsterForm();
-        }
+        agent.speed = chaseSpeed;
+        agent.isStopped = false;
+
+        stalking.SetExternalGoal(PlayerPos());
     }
 
     private void UpdateChasing()
     {
-        // Barn sanctuary always takes priority over pursuit.
         if (PlayerNearBarn())
         {
-            Escape();
+            BeginCooldown();
             return;
         }
 
@@ -217,7 +283,10 @@ public class MonsterAmbush : MonoBehaviour
         bool minimumDurationElapsed = Time.time - phaseStart >= minimumChaseDuration;
         bool playerEscaped = Vector3.Distance(transform.position, PlayerPos()) >= escapeDistance;
 
-        if (minimumDurationElapsed && playerEscaped)
+        // Survive the full chase also counts as escaping.
+        bool maximumDurationElapsed = Time.time - phaseStart >= maximumChaseDuration;
+
+        if ((minimumDurationElapsed && playerEscaped) || maximumDurationElapsed)
         {
             Escape();
         }
@@ -264,6 +333,7 @@ public class MonsterAmbush : MonoBehaviour
     {
         if (phase == Phase.ClosingIn ||
             phase == Phase.Intercepting ||
+            phase == Phase.Revealing ||
             phase == Phase.Chasing)
         {
             BeginCooldown(true);
@@ -283,6 +353,7 @@ public class MonsterAmbush : MonoBehaviour
         // Clear the old pursuit destination.
         if (agent.isOnNavMesh)
         {
+            agent.isStopped = false;
             agent.ResetPath();
         }
 
@@ -319,7 +390,15 @@ public class MonsterAmbush : MonoBehaviour
 
     private bool PlayerNearBarn()
     {
-        return barn != null && Vector3.Distance(PlayerPos(), barn.position) < barnSafeRadius;
+        if (barn == null)
+        {
+            return false;
+        }
+
+        Vector3 direction = PlayerPos() - barn.position;
+        direction.y = 0f;
+
+        return direction.magnitude < barnSafeRadius;
     }
 
     private Vector3 PlayerPos()

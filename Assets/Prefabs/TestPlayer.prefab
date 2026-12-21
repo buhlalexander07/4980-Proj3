@@ -87,7 +87,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   walkSpeed: 4
-  sprintSpeed: 7
+  sprintSpeed: 6
   jumpHeight: 1.5
   gravity: -9.81
   mouseSensitivity: 0.15

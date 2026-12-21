@@ -9,6 +9,9 @@ public class MonsterStalking : AnimalImitator
     [SerializeField] private float wanderRadius = 10f;
     [SerializeField] private float wanderChance = 0.1f;
     [SerializeField] private float wanderRadiusShrinkRate = 5f;
+    [SerializeField] private float barnRetreatDistance = 8f;
+
+    private bool retreatingFromBarn;
 
     private NavMeshAgent agent;
     private bool goalUpdated = false;
@@ -55,6 +58,8 @@ public class MonsterStalking : AnimalImitator
         // honest; every destination comes from SetExternalGoal.
         if (ambushDriving)
         {
+            retreatingFromBarn = false;
+
             if (canMove && animator)
             {
                 animator.SetBool("isAngry", false);
@@ -64,19 +69,24 @@ public class MonsterStalking : AnimalImitator
 
         if (following && TrackedInSanctuary())
         {
-            // Player is safe inside the barn radius. Chasing them there only
-            // parks the monster against the doorway, so lose interest and
-            // wander locally until they come back out.
-            if (Random.Range(0f, 1f) <= wanderChance)
+            // Sanctuary should reset aggression instead of building it.
+            ResetWanderRadius();
+
+            // Retreat once instead of repeatedly choosing destinations
+            // around the barn entrance.
+            if (!retreatingFromBarn)
             {
-                Vector2 randomOffset = Random.insideUnitCircle * activeRadius;
-                goalPos = KeepOutOfBarn(transform.position + new Vector3(randomOffset.x, 0, randomOffset.y));
-                goalUpdated = true;
+                retreatingFromBarn = true;
+                RetreatFromBarn();
             }
-            counter += Time.fixedDeltaTime;
+
+            return;
         }
 
-        else if (following)
+        // Allow retreat the next time the player enters sanctuary.
+        retreatingFromBarn = false;
+
+        if (following)
         {
 
             // Tracking player (or other assigned object) and is OUTSIDE near radius
@@ -152,6 +162,13 @@ public class MonsterStalking : AnimalImitator
         {
             MonsterAmbush ambush = GetComponent<MonsterAmbush>();
 
+            // Monsters with an ambush controller must commit to
+            // pursuit before they can perform a counter attack.
+            if (ambush != null && !ambush.IsChasing)
+            {
+                return;
+            }
+
             float blackoutHold = ambush != null ? ambush.KnockoutHold : 3f;
 
             // Apply further consequences only after a successful attack.
@@ -179,6 +196,21 @@ public class MonsterStalking : AnimalImitator
         }
     }
 
+    void OnTriggerStay(Collider other)
+    {
+        if (!other.CompareTag("Player"))
+        {
+            return;
+        }
+
+        MonsterAmbush ambush = GetComponent<MonsterAmbush>();
+
+        if (ambush != null && ambush.IsChasing)
+        {
+            OnTriggerEnter(other);
+        }
+    }
+
     // ---- Ambush API (called by MonsterAmbush) -----------------------------
 
     // Lets MonsterAmbush drive movement. Re-paths only when the goal moved
@@ -194,6 +226,21 @@ public class MonsterStalking : AnimalImitator
         }
     }
 
+    /// <summary>
+    /// Suspends normal stalking and holds the monster stationary
+    /// during its reveal phase.
+    /// </summary>
+    public void HoldPosition()
+    {
+        ambushDriving = true;
+        ambushGoal = Vector3.zero;
+        goalUpdated = false;
+
+        agent.isStopped = true;
+        agent.ResetPath();
+        agent.velocity = Vector3.zero;
+    }
+
     // True when the tracked player is inside the barn safe radius.
     bool TrackedInSanctuary()
     {
@@ -204,6 +251,43 @@ public class MonsterStalking : AnimalImitator
         Vector3 d = trackedObject.transform.position - barn.position;
         d.y = 0f;
         return d.magnitude < barnSafeRadius;
+    }
+
+    private void RetreatFromBarn()
+    {
+        Vector3 direction = transform.position - barn.position;
+        direction.y = 0f;
+
+        if (direction.sqrMagnitude < 0.0001f)
+        {
+            direction = Vector3.back;
+        }
+
+        float retreatRadius = barnSafeRadius + barnRetreatDistance;
+
+        // Discard any remaining pursuit destination.
+        agent.ResetPath();
+        goalUpdated = false;
+
+        // No additional retreat is needed if already far enough away.
+        if (direction.magnitude >= retreatRadius)
+        {
+            return;
+        }
+
+        Vector3 destination = barn.position + direction.normalized * retreatRadius;
+
+        // Find a nearby walkable destination.
+        if (NavMesh.SamplePosition(destination, out NavMeshHit hit, 3f, NavMesh.AllAreas))
+        {
+            Vector3 fromBarn = hit.position - barn.position;
+            fromBarn.y = 0f;
+
+            if (fromBarn.magnitude > barnSafeRadius)
+            {
+                agent.SetDestination(hit.position);
+            }
+        }
     }
 
     // Keeps the monster out of the barn's safe radius. Any goal (or
