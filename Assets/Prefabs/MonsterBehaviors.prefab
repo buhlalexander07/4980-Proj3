@@ -84,6 +84,7 @@ MonoBehaviour:
   wanderRadius: 20
   wanderChance: 0.005
   wanderRadiusShrinkRate: 10
+  barnRetreatDistance: 8
   activeRadius: 0
   attackGracePeriod: 4
 --- !u!195 &3991227647052526894
@@ -125,9 +126,12 @@ MonoBehaviour:
   closeInDuration: 4
   closeInDistance: 5
   interceptLeadDistance: 12
-  chaseTriggerDistance: 3
-  chaseSpeed: 5
+  chaseTriggerDistance: 5
+  chaseSpeed: 6.5
   escapeDistance: 14
+  minimumChaseDuration: 5
+  revealDuration: 0.5
+  maximumChaseDuration: 10
   cooldownDuration: 18
   barnSafeRadius: 11.5
   animalRelocateDistance: 20
